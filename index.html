@@ -724,6 +724,31 @@
       .chibi-right { right: 8px; }
       .chibi-bubble { max-width: 150px; font-size: 0.72rem; }
     }
+    /* 手機版懸浮工具列自適應修正 */
+    @media (max-width: 768px) {
+      .theme-switcher {
+        top: 10px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 94%;
+        max-width: 420px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px 8px;
+      }
+
+      .theme-btn {
+        font-size: 0.78rem;
+        padding: 5px 10px;
+        white-space: nowrap;
+      }
+
+      header {
+        padding-top: 72px;
+      }
+    }
   </style>
 </head>
 <body>
