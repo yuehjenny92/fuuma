@@ -106,6 +106,54 @@
       border-color: #7dd3fc !important;
       color: #ffffff !important;
     }
+    /* ==================== 【🩵 楓真視角補充：清除殘留深色框 ＋ 大標題清晰漸層】 ==================== */
+    /* 1. 解除大標題原本的透明字設定，改為水藍到晴空藍的清透漸層字 */
+    body[data-theme="fuma"] header h1 {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 50%, #38bdf8 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 2px 8px rgba(125, 211, 252, 0.65));
+    }
+
+    /* 2. 頂部副標標籤（.sub-tag）與介紹文字（.lead） */
+    body[data-theme="fuma"] .sub-tag {
+      background: linear-gradient(135deg, #ffffff, #e0f2fe) !important;
+      border: 1px solid #7dd3fc !important;
+      color: #0284c7 !important;
+      box-shadow: 0 2px 10px rgba(125, 211, 252, 0.35) !important;
+    }
+
+    body[data-theme="fuma"] header .lead {
+      color: #334e68 !important;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 3. 強制把所有內層殘留的深色小框框（標籤、數值條、裏設定、時間軸、立繪底框）全部轉為水藍純白 */
+    body[data-theme="fuma"] section,
+    body[data-theme="fuma"] article,
+    body[data-theme="fuma"] aside,
+    body[data-theme="fuma"] [class*="box"],
+    body[data-theme="fuma"] [class*="item"],
+    body[data-theme="fuma"] [class*="tag"],
+    body[data-theme="fuma"] [class*="badge"],
+    body[data-theme="fuma"] [class*="stat"],
+    body[data-theme="fuma"] [class*="bar"],
+    body[data-theme="fuma"] [class*="secret"],
+    body[data-theme="fuma"] [class*="timeline"],
+    body[data-theme="fuma"] [class*="portrait"],
+    body[data-theme="fuma"] [class*="thumb"] {
+      background-color: rgba(240, 249, 255, 0.85) !important;
+      border-color: rgba(125, 211, 252, 0.75) !important;
+    }
+
+    /* 4. 避免包住 Q 版小人或立繪的透明容器多出白底框線 */
+    body[data-theme="fuma"] .chibi-mascot,
+    body[data-theme="fuma"] .gallery-wrapper,
+    body[data-theme="fuma"] .gallery-track {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
 
     /* 切換到「尋寒視角」時套用的暗紫主題 */
     body[data-theme="shunkan"] {
