@@ -245,14 +245,65 @@
       color: #0f294a !important;
     }
 
-    /* 切換到「尋寒視角」時套用的暗紫主題 */
+    /* ==================== 【💜 尋寒視角：深紫 × 煙燻粉 × 深灰紫地雷系主題】 ==================== */
     body[data-theme="shunkan"] {
-      --bg-dark: #110a1a;
-      --bg-card: rgba(28, 17, 42, 0.84);
-      --primary: #c084fc;
-      --secondary: #e9d5ff;
-      --accent-glow: rgba(192, 132, 252, 0.35);
-      --border-color: rgba(192, 132, 252, 0.45);
+      --bg-dark: #14101c;                         /* 深灰紫底色 */
+      --bg-card: rgba(34, 24, 46, 0.88);          /* 霧面深灰紫卡片 */
+      --primary: #d982b5;                         /* 煙燻玫瑰粉（主強調色） */
+      --secondary: #b794f4;                       /* 迷霧紫羅蘭（次強調色） */
+      --accent-glow: rgba(217, 130, 181, 0.38);   /* 暗粉紫光暈 */
+      --border-color: rgba(217, 130, 181, 0.48);  /* 粉紫細邊框 */
+
+      background: radial-gradient(circle at 80% 15%, #261836 0%, #171122 52%, #0e0b14 100%) !important;
+      color: #ede6f2 !important;
+    }
+
+    /* 大標題與副標題呈現深紫到煙燻粉的冷豔漸層 */
+    body[data-theme="shunkan"] header h1 {
+      background: linear-gradient(135deg, #f3c6e0 0%, #d982b5 48%, #9f7aea 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 2px 12px rgba(217, 130, 181, 0.45));
+    }
+
+    body[data-theme="shunkan"] .sub-tag {
+      background: rgba(38, 25, 52, 0.9) !important;
+      border: 1px solid rgba(217, 130, 181, 0.55) !important;
+      color: #f3c6e0 !important;
+      box-shadow: 0 0 12px rgba(217, 130, 181, 0.25);
+    }
+
+    /* 卡片與秘密傳送門加上深灰紫霧面與暗粉紫邊框 */
+    body[data-theme="shunkan"] .card,
+    body[data-theme="shunkan"] .profile-card,
+    body[data-theme="shunkan"] .char-card,
+    body[data-theme="shunkan"] .gallery-item,
+    body[data-theme="shunkan"] .secret-portal {
+      background: rgba(34, 24, 46, 0.88) !important;
+      border: 1px solid rgba(217, 130, 181, 0.45) !important;
+      box-shadow:
+        0 8px 24px rgba(10, 6, 16, 0.65),
+        inset 0 0 16px rgba(183, 148, 244, 0.08) !important;
+    }
+
+    /* 右上角工具列與畫廊愛心按鈕同步為深灰紫配煙燻粉 */
+    body[data-theme="shunkan"] .theme-btn.active,
+    body[data-theme="shunkan"] .theme-btn:hover {
+      background: linear-gradient(135deg, rgba(217, 130, 181, 0.45), rgba(159, 122, 234, 0.45)) !important;
+      border-color: #d982b5 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(217, 130, 181, 0.5) !important;
+    }
+
+    body[data-theme="shunkan"] .gallery-nav {
+      background: rgba(34, 24, 46, 0.92) !important;
+      border-color: rgba(217, 130, 181, 0.55) !important;
+      color: #e89ec8 !important;
+    }
+
+    body[data-theme="shunkan"] .secret-portal-btn {
+      background: linear-gradient(135deg, rgba(217, 130, 181, 0.35), rgba(159, 122, 234, 0.4)) !important;
+      border-color: rgba(217, 130, 181, 0.6) !important;
     }
 
     /* =====================================================================
