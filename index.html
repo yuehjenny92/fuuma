@@ -1096,7 +1096,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--bg-card, rgba(20, 15, 32, 0.88));
       border: 1px solid var(--border-color, rgba(178, 138, 255, 0.45));
@@ -1122,13 +1122,32 @@
       transform: scale(1.15);
     }
 
-    .bgm-title {
-      max-width: 135px;
+    /* 加長歌名顯示視窗（想再更長可調大 width，例如 220px） */
+    .bgm-title-wrap {
+      width: 190px;
       overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .bgm-title {
+      display: inline-block;
       font-size: 0.78rem;
       letter-spacing: 0.5px;
+      padding-left: 100%;
+      animation: bgmMarquee 10s linear infinite;
+    }
+
+    /* 滑鼠移上去時暫停跑馬燈方便閱讀 */
+    .bgm-widget:hover .bgm-title {
+      animation-play-state: paused;
+    }
+
+    @keyframes bgmMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
     /* 播放中的音符跳動動畫 */
@@ -1183,10 +1202,12 @@
     <button class="theme-btn" id="secretBtn" onclick="toggleSecret()">🔒 解鎖裏設定</button>
     <button class="theme-btn" id="adminCropBtn" style="display: none;" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
   </div>
-  <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
+ <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
   <div class="bgm-widget" id="bgmWidget">
     <span class="bgm-icon">💿</span>
-    <span class="bgm-title" id="bgmTitle">BGM // 待機中</span>
+    <div class="bgm-title-wrap">
+      <span class="bgm-title" id="bgmTitle">＃らぶしっく - 危LOVE</span>
+    </div>
     <button class="bgm-btn" onclick="toggleBgm()" id="bgmPlayBtn" title="播放 / 暫停">▶</button>
     <button class="bgm-btn" onclick="nextBgm()" title="下一首角色曲">⏭</button>
     <!-- 隱藏的 YouTube 音源容器 -->
