@@ -1122,43 +1122,46 @@
       transform: scale(1.15);
     }
 
-    /* 加長歌名顯示視窗（想再更長可調大 width，例如 220px） */
+    /* 加長歌名顯示視窗 */
     .bgm-title-wrap {
-      width: 190px;
+      width: 175px;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
-      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
     }
 
+    /* 歌名預設從最左邊完整出現，不先切半 */
     .bgm-title {
       display: inline-block;
       font-size: 0.78rem;
       letter-spacing: 0.5px;
-      padding-left: 100%;
-      animation: bgmMarquee 10s linear infinite;
+      padding-left: 0;
     }
 
-    /* 滑鼠移上去時暫停跑馬燈方便閱讀 */
-    .bgm-widget:hover .bgm-title {
+    /* 只有當歌名超過視窗寬度時，才加上此 class 啟動「停留一下再平滑來回跑馬燈」 */
+    .bgm-title.is-scrolling {
+      animation: bgmMarqueeSmooth 11s ease-in-out infinite;
+    }
+
+    .bgm-widget:hover .bgm-title.is-scrolling {
       animation-play-state: paused;
     }
 
-    @keyframes bgmMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
+    @keyframes bgmMarqueeSmooth {
+      0%, 20% { transform: translateX(0); }
+      65%, 85% { transform: translateX(var(--scroll-dist, -40%)); }
+      100% { transform: translateX(0); }
     }
 
-    /* 播放中的音符跳動動畫 */
-    .bgm-widget.playing .bgm-icon {
-      display: inline-block;
-      animation: bgmSpin 3s linear infinite;
-    }
-
-    @keyframes bgmSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* 已播放 / 總共秒數顯示（等寬數字避免秒數跳動時寬度抖動） */
+    .bgm-time {
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
     }
 
     /* 楓真視角（天使界隈水藍白）自動變色 */
@@ -1205,9 +1208,10 @@
  <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
   <div class="bgm-widget" id="bgmWidget">
     <span class="bgm-icon">💿</span>
-    <div class="bgm-title-wrap">
+    <div class="bgm-title-wrap" id="bgmTitleWrap">
       <span class="bgm-title" id="bgmTitle">＃らぶしっく - 危LOVE</span>
     </div>
+    <span class="bgm-time" id="bgmTime">00:00 / 00:00</span>
     <button class="bgm-btn" onclick="toggleBgm()" id="bgmPlayBtn" title="播放 / 暫停">▶</button>
     <button class="bgm-btn" onclick="nextBgm()" title="下一首角色曲">⏭</button>
     <!-- 隱藏的 YouTube 音源容器 -->
@@ -1741,8 +1745,7 @@
         boxEl.classList.add("portal-shake");
       }
     }
-    /* ==================== 【右上角 YouTube 迷你音樂盒控制】 ==================== */
-    // ★ 這裡可自由替換歌單：id 為 YouTube 網址 "v=" 後面的 11 碼代碼
+    /* ==================== 【右上角 YouTube 迷你音樂盒控制（含秒數與智慧跑馬燈）】 ==================== */
     const BGM_LIST = [
       { title: "＃らぶしっく - 危LOVE", id: "elkd250VXF0" }
     ];
@@ -1750,6 +1753,7 @@
     let currentTrack = 0;
     let ytPlayer = null;
     let isBgmPlaying = false;
+    let bgmTimer = null;
 
     // 載入 YouTube IFrame API
     (function loadYouTubeAPI() {
@@ -1758,7 +1762,57 @@
       document.head.appendChild(tag);
     })();
 
+    // 格式化秒數為 分:秒（例如 01:25）
+    function formatBgmTime(sec) {
+      if (!sec || isNaN(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // 設定歌名並自動判斷是否需要跑馬燈
+    function setBgmTitleText(text) {
+      const wrap = document.getElementById('bgmTitleWrap');
+      const titleEl = document.getElementById('bgmTitle');
+      if (!wrap || !titleEl) return;
+
+      titleEl.classList.remove('is-scrolling');
+      titleEl.textContent = text;
+
+      requestAnimationFrame(() => {
+        const overflow = titleEl.scrollWidth - wrap.clientWidth;
+        if (overflow > 4) {
+          titleEl.style.setProperty('--scroll-dist', `-${overflow + 12}px`);
+          titleEl.classList.add('is-scrolling');
+        }
+      });
+    }
+
+    // 啟動或停止每秒時間更新
+    function startBgmTimer() {
+      stopBgmTimer();
+      bgmTimer = setInterval(updateBgmProgress, 500);
+    }
+
+    function stopBgmTimer() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function updateBgmProgress() {
+      if (!ytPlayer || !ytPlayer.getCurrentTime || !ytPlayer.getDuration) return;
+      const cur = ytPlayer.getCurrentTime();
+      const dur = ytPlayer.getDuration();
+      const timeEl = document.getElementById('bgmTime');
+      if (timeEl && dur > 0) {
+        timeEl.textContent = `${formatBgmTime(cur)} / ${formatBgmTime(dur)}`;
+      }
+    }
+
     function onYouTubeIframeAPIReady() {
+      setBgmTitleText(BGM_LIST[currentTrack].title);
       ytPlayer = new YT.Player('ytPlayerHidden', {
         height: '1',
         width: '1',
@@ -1769,8 +1823,16 @@
           playlist: BGM_LIST[currentTrack].id
         },
         events: {
+          onReady: () => {
+            setTimeout(updateBgmProgress, 800);
+          },
           onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) {
+            if (e.data === YT.PlayerState.PLAYING) {
+              startBgmTimer();
+              updateBgmProgress();
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              stopBgmTimer();
+            } else if (e.data === YT.PlayerState.ENDED) {
               nextBgm();
             }
           }
@@ -1782,20 +1844,19 @@
       if (!ytPlayer || !ytPlayer.playVideo) return;
       const widget = document.getElementById('bgmWidget');
       const playBtn = document.getElementById('bgmPlayBtn');
-      const titleEl = document.getElementById('bgmTitle');
 
       if (isBgmPlaying) {
         ytPlayer.pauseVideo();
         isBgmPlaying = false;
         widget.classList.remove('playing');
         playBtn.textContent = '▶';
-        titleEl.textContent = '已暫停';
+        setBgmTitleText(`已暫停｜${BGM_LIST[currentTrack].title}`);
       } else {
         ytPlayer.playVideo();
         isBgmPlaying = true;
         widget.classList.add('playing');
         playBtn.textContent = '⏸';
-        titleEl.textContent = BGM_LIST[currentTrack].title;
+        setBgmTitleText(BGM_LIST[currentTrack].title);
       }
     }
 
@@ -1807,7 +1868,8 @@
       isBgmPlaying = true;
       document.getElementById('bgmWidget').classList.add('playing');
       document.getElementById('bgmPlayBtn').textContent = '⏸';
-      document.getElementById('bgmTitle').textContent = track.title;
+      document.getElementById('bgmTime').textContent = '00:00 / 00:00';
+      setBgmTitleText(track.title);
     }
   </script>
 </body>
