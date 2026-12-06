@@ -1190,6 +1190,103 @@
         padding-top: 105px;
       }
     }
+    /* ==================== 【右上角迷你音樂盒：歌單下拉選單】 ==================== */
+    
+    .bgm-widget {
+      overflow: visible !important;
+      z-index: 1002 !important;
+    }
+    .bgm-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 260px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(18, 14, 28, 0.96);
+      border: 1px solid var(--border-color, rgba(178, 138, 255, 0.55));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      z-index: 1005;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bgm-dropdown.open {
+      display: flex !important;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .bgm-track-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-main, #f3f0f8);
+      font-family: inherit;
+      font-size: 0.78rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .bgm-track-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .bgm-track-option.active {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(192, 132, 252, 0.25));
+      border: 1px solid var(--primary, #7dd3fc);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .bgm-track-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 🩵 楓真視角下拉選單配色 */
+    body[data-theme="fuma"] .bgm-dropdown {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: #7dd3fc !important;
+      box-shadow: 0 8px 24px rgba(125, 211, 252, 0.35) !important;
+    }
+
+    body[data-theme="fuma"] .bgm-track-option {
+      color: #334e68 !important;
+    }
+
+    body[data-theme="fuma"] .bgm-track-option:hover {
+      background: #f0f9ff !important;
+    }
+
+    body[data-theme="fuma"] .bgm-track-option.active {
+      background: linear-gradient(135deg, #bae6fd, #e0f2fe) !important;
+      border-color: #38bdf8 !important;
+      color: #0369a1 !important;
+    }
+
+    /* 💜 尋寒視角下拉選單配色 */
+    body[data-theme="jinn"] .bgm-dropdown {
+      background: rgba(34, 24, 46, 0.96) !important;
+      border-color: rgba(217, 130, 181, 0.6) !important;
+    }
+
+    body[data-theme="jinn"] .bgm-track-option.active {
+      background: linear-gradient(135deg, rgba(217, 130, 181, 0.3), rgba(159, 122, 234, 0.3)) !important;
+      border-color: #d982b5 !important;
+      color: #f3c6e0 !important;
+    }
 
     /* ==================== 【三種視角專屬背景飄浮粒子特效】 ==================== */
     .particle-layer {
@@ -1547,7 +1644,7 @@
     <button class="theme-btn" id="adminCropBtn" style="display: none;" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
   </div>
 
-  <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
+  <!-- ==================== 【右上角懸浮迷你音樂盒（含歌單下拉選單）】 ==================== -->
   <div class="bgm-widget" id="bgmWidget">
     <span class="bgm-icon">💿</span>
     <div class="bgm-title-wrap" id="bgmTitleWrap">
@@ -1556,6 +1653,11 @@
     <span class="bgm-time" id="bgmTime">00:00 / 00:00</span>
     <button class="bgm-btn" onclick="toggleBgm()" id="bgmPlayBtn" title="播放 / 暫停">▶</button>
     <button class="bgm-btn" onclick="nextBgm()" title="下一首角色曲">⏭</button>
+    <button class="bgm-btn" onclick="toggleBgmMenu(event)" id="bgmMenuBtn" title="選擇歌曲">▾</button>
+
+    <!-- 歌單下拉選單容器 -->
+    <div class="bgm-dropdown" id="bgmDropdown"></div>
+
     <!-- 隱藏的 YouTube 音源容器 -->
     <div id="ytPlayerHidden" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></div>
   </div>
@@ -2115,9 +2217,12 @@
       }
     }
 
-    /* ==================== 【右上角 YouTube 迷你音樂盒控制（含秒數與智慧跑馬燈）】 ==================== */
+    /* ==================== 【右上角 YouTube 迷你音樂盒控制（含下拉選單與秒數）】 ==================== */
+    // ★ 在這裡自由新增多首歌曲：id 為 YouTube 網址 "v=" 或 "youtu.be/" 後面的 11 碼代碼
     const BGM_LIST = [
-      { title: "＃らぶしっく - 危LOVE", id: "elkd250VXF0" }
+      { title: "＃らぶしっく - 危LOVE", id: "elkd250VXF0" },
+      { title: "ゆるして猫!! - iyan D1KE × 429", id: "7iOOusxbyOs" },
+      { title: "取名範例", id: "jfKfPfyJRdk" }
     ];
 
     let currentTrack = 0;
@@ -2130,6 +2235,47 @@
       tag.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(tag);
     })();
+
+    // 渲染歌單下拉選單項目
+    function renderBgmDropdown() {
+      const dropdown = document.getElementById('bgmDropdown');
+      if (!dropdown) return;
+      dropdown.innerHTML = '';
+
+      BGM_LIST.forEach((track, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bgm-track-option' + (idx === currentTrack ? ' active' : '');
+        btn.innerHTML = `
+          <span>${idx === currentTrack ? '🎵' : '♪'}</span>
+          <span class="bgm-track-name">${track.title}</span>
+        `;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          selectBgmTrack(idx);
+          dropdown.classList.remove('open');
+        };
+        dropdown.appendChild(btn);
+      });
+    }
+
+    // 開關歌單下拉選單
+    function toggleBgmMenu(e) {
+      if (e) e.stopPropagation();
+      const dropdown = document.getElementById('bgmDropdown');
+      if (!dropdown) return;
+      renderBgmDropdown();
+      dropdown.classList.toggle('open');
+    }
+
+    // 點擊畫面其他地方時自動收起歌單
+    document.addEventListener('click', (e) => {
+      const widget = document.getElementById('bgmWidget');
+      const dropdown = document.getElementById('bgmDropdown');
+      if (dropdown && widget && !widget.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
 
     function formatBgmTime(sec) {
       if (!sec || isNaN(sec) || sec < 0) return "00:00";
@@ -2179,6 +2325,7 @@
 
     function onYouTubeIframeAPIReady() {
       setBgmTitleText(BGM_LIST[currentTrack].title);
+      renderBgmDropdown();
       ytPlayer = new YT.Player('ytPlayerHidden', {
         height: '1',
         width: '1',
@@ -2206,6 +2353,20 @@
       });
     }
 
+    // 點選下拉選單指定歌曲，立即取代並開始播放
+    function selectBgmTrack(index) {
+      if (!ytPlayer || !ytPlayer.loadVideoById) return;
+      currentTrack = index;
+      const track = BGM_LIST[currentTrack];
+      ytPlayer.loadVideoById(track.id);
+      isBgmPlaying = true;
+      document.getElementById('bgmWidget').classList.add('playing');
+      document.getElementById('bgmPlayBtn').textContent = '⏸';
+      document.getElementById('bgmTime').textContent = '00:00 / 00:00';
+      setBgmTitleText(track.title);
+      renderBgmDropdown();
+    }
+
     function toggleBgm() {
       if (!ytPlayer || !ytPlayer.playVideo) return;
       const widget = document.getElementById('bgmWidget');
@@ -2227,15 +2388,8 @@
     }
 
     function nextBgm() {
-      if (!ytPlayer || !ytPlayer.loadVideoById) return;
-      currentTrack = (currentTrack + 1) % BGM_LIST.length;
-      const track = BGM_LIST[currentTrack];
-      ytPlayer.loadVideoById(track.id);
-      isBgmPlaying = true;
-      document.getElementById('bgmWidget').classList.add('playing');
-      document.getElementById('bgmPlayBtn').textContent = '⏸';
-      document.getElementById('bgmTime').textContent = '00:00 / 00:00';
-      setBgmTitleText(track.title);
+      const nextIndex = (currentTrack + 1) % BGM_LIST.length;
+      selectBgmTrack(nextIndex);
     }
 
     /* ==================== 【視角專屬背景粒子生成器】 ==================== */
