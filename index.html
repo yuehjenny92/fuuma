@@ -730,14 +730,12 @@
   <!-- 網頁頂部蕾絲裝飾條 -->
   <div class="lace-top"></div>
 
-  <!-- ==================== 【右上角懸浮工具列：視角切換 ＋ 解鎖裏設定 ＋ 調圖】 ==================== -->
+ <!-- ==================== 【右上角懸浮工具列：視角切換 ＋ 解鎖裏設定 ＋ 調圖】 ==================== -->
   <div class="theme-switcher">
     <button class="theme-btn active" onclick="setTheme('dual', this)">✦ 雙人</button>
     <button class="theme-btn" onclick="setTheme('fuma', this)">🩵 楓真視角</button>
     <button class="theme-btn" onclick="setTheme('shunkan', this)">💜 尋寒視角</button>
     <button class="theme-btn" id="secretBtn" onclick="toggleSecret()">🔒 解鎖裏設定</button>
-    <!-- ★ 調完圖片並複製 style 貼回下方 <img> 後，如果不想讓訪客看到這顆按鈕，把下面這行加上註解即可 -->
-    <button class="theme-btn" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
     <button class="theme-btn" id="adminCropBtn" style="display: none;" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
   </div>
 
