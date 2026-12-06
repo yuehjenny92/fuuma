@@ -27,14 +27,84 @@
       --lace-color: rgba(255, 255, 255, 0.14);    /* 頂部蕾絲花邊顏色 */
     }
 
-    /* 切換到「楓真視角」時套用的水藍主題 */
+    /* ==================== 【🩵 楓真視角：天使界隈（水藍 × 純白軟綿綿風）】 ==================== */
     body[data-theme="fuma"] {
-      --bg-dark: #09121a;
-      --bg-card: rgba(16, 30, 44, 0.82);
-      --primary: #7dd3fc;
-      --secondary: #bae6fd;
-      --accent-glow: rgba(125, 211, 252, 0.35);
-      --border-color: rgba(125, 211, 252, 0.45);
+      --bg-dark: #eef8ff;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --primary: #3b82f6;
+      --secondary: #0284c7;
+      --accent-glow: rgba(125, 211, 252, 0.55);
+      --border-color: rgba(125, 211, 252, 0.75);
+
+      background: radial-gradient(circle at 20% 15%, #ffffff 0%, #e0f2fe 50%, #bae6fd 100%) !important;
+      color: #334e68 !important;
+    }
+
+    /* 讓原本深色模式下寫死的淺色文字，在純白水藍底色上自動轉為清晰的深海藍 */
+    body[data-theme="fuma"] p,
+    body[data-theme="fuma"] span,
+    body[data-theme="fuma"] li,
+    body[data-theme="fuma"] div {
+      color: #334e68;
+    }
+
+    /* 標題與強調重點維持清透的水藍漸層光澤 */
+    body[data-theme="fuma"] h1,
+    body[data-theme="fuma"] h2,
+    body[data-theme="fuma"] h3 {
+      color: #1e40af !important;
+      text-shadow: 0 2px 12px rgba(125, 211, 252, 0.7);
+    }
+
+    /* 所有卡片加上軟綿綿的雲朵白光暈與水藍細邊框 */
+    body[data-theme="fuma"] .card,
+    body[data-theme="fuma"] .profile-card,
+    body[data-theme="fuma"] .char-card,
+    body[data-theme="fuma"] .gallery-item,
+    body[data-theme="fuma"] .secret-portal {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1.5px solid rgba(125, 211, 252, 0.8) !important;
+      box-shadow:
+        0 8px 24px rgba(125, 211, 252, 0.28),
+        inset 0 0 18px rgba(255, 255, 255, 0.95) !important;
+    }
+
+    /* 右上角按鈕列與畫廊愛心按鈕水藍純白化 */
+    body[data-theme="fuma"] .theme-switcher {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(125, 211, 252, 0.8) !important;
+    }
+
+    body[data-theme="fuma"] .theme-btn {
+      background: #f0f9ff !important;
+      border-color: #7dd3fc !important;
+      color: #0369a1 !important;
+    }
+
+    body[data-theme="fuma"] .theme-btn.active,
+    body[data-theme="fuma"] .theme-btn:hover {
+      background: linear-gradient(135deg, #7dd3fc, #bae6fd) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(125, 211, 252, 0.7) !important;
+    }
+
+    body[data-theme="fuma"] .gallery-nav {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: #7dd3fc !important;
+      color: #38bdf8 !important;
+    }
+
+    /* 底部秘密密碼框天使白藍化 */
+    body[data-theme="fuma"] .secret-portal-input {
+      background: #f0f9ff !important;
+      border-color: #7dd3fc !important;
+      color: #334e68 !important;
+    }
+
+    body[data-theme="fuma"] .secret-portal-btn {
+      background: linear-gradient(135deg, #7dd3fc, #bae6fd) !important;
+      border-color: #7dd3fc !important;
+      color: #ffffff !important;
     }
 
     /* 切換到「尋寒視角」時套用的暗紫主題 */
