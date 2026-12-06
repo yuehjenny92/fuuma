@@ -156,19 +156,39 @@
       box-shadow: 0 4px 14px rgba(125, 211, 252, 0.2) !important;
     }
 
-    body[data-theme="fuma"] [class*="chat"],
-    body[data-theme="fuma"] [class*="line"] {
-      background: rgba(255, 255, 255, 0.92) !important;
-      border-color: #7dd3fc !important;
-      color: #334e68 !important;
+    /* 2. LINE 對話紀錄外框與雙方氣泡（左邊楓真水藍 × 右邊尋寒淡紫粉） */
+    body[data-theme="fuma"] .chat-box {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1.5px solid #7dd3fc !important;
+      box-shadow: 0 6px 20px rgba(125, 211, 252, 0.25) !important;
     }
 
-    body[data-theme="fuma"] [class*="msg"],
-    body[data-theme="fuma"] [class*="message"] {
-      background: linear-gradient(135deg, #e0f2fe, #ffffff) !important;
-      border: 1px solid #bae6fd !important;
-      color: #1e3a8a !important;
-      box-shadow: 0 2px 8px rgba(125, 211, 252, 0.25) !important;
+    body[data-theme="fuma"] .chat-header {
+      color: #0284c7 !important;
+      border-bottom-color: rgba(125, 211, 252, 0.45) !important;
+    }
+
+    /* 外層 .msg 容器保持透明，不要有底色方塊 */
+    body[data-theme="fuma"] .msg {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* 左側（楓真 🩵）：清透晴空水藍氣泡 */
+    body[data-theme="fuma"] .msg.left .msg-bubble {
+      background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%) !important;
+      border: 1px solid #38bdf8 !important;
+      color: #0c4a6e !important;
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.28) !important;
+    }
+
+    /* 右側（尋寒 💜）：柔和丁香淡紫氣泡 */
+    body[data-theme="fuma"] .msg.right .msg-bubble {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%) !important;
+      border: 1px solid #c084fc !important;
+      color: #581c87 !important;
+      box-shadow: 0 2px 8px rgba(192, 132, 252, 0.25) !important;
     }
 
     body[data-theme="fuma"] [class*="chibi"] [class*="bubble"],
@@ -763,7 +783,7 @@
     }
 
     .gallery-thumb {
-      height: 200px;
+      height: 265px;
       background: rgba(0,0,0,0.35);
       display: flex;
       align-items: center;
@@ -774,7 +794,17 @@
       padding: 10px;
     }
 
-    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-thumb img {
+      transform: scale(1.04);
+    }
 
     .gallery-caption {
       padding: 10px 12px;
@@ -1744,14 +1774,13 @@
       <button class="gallery-nav prev" onclick="scrollGallery(-1)" title="上一張">♥</button>
 
       <section class="gallery-track" id="galleryTrack">
-        <div class="gallery-item" onclick="openLightbox('images/art1.png')">
+        <div class="gallery-item" onclick="openLightbox('images/2ppl_sgbb_gift.PNG')">
           <div class="gallery-thumb">
-            <!-- <img src="images/art1.png" alt="約會日常"> -->
-            雙人互動插圖 01<br>（放入 art1.png 即可顯示）
+            <img src="images/2ppl_sgbb_gift.PNG" alt="雙人情侶裝(贈圖)">
           </div>
           <div class="gallery-caption">
-            <span>約會日常</span>
-            <span>Illust. 繪師名</span>
+            <span>雙人情侶裝(贈圖)</span>
+            <span>Illust. 松果柏伯</span>
           </div>
         </div>
 
@@ -1775,14 +1804,13 @@
           </div>
         </div>
 
-        <div class="gallery-item" onclick="openLightbox('images/art4.png')">
+        <div class="gallery-item" onclick="openLightbox('images/2ppl_crepe_gam.PNG')">
           <div class="gallery-thumb">
-            <!-- <img src="images/art4.png" alt="委託插圖 04"> -->
-            委託插圖 04<br>（放入 art4.png 即可顯示）
+            <img src="images/2ppl_crepe_gam.PNG" alt="委託插圖 04"> 
           </div>
           <div class="gallery-caption">
-            <span>特典紀念</span>
-            <span>Illust. 繪師名</span>
+            <span>贈圖</span>
+            <span>Illust. @gam_cms</span>
           </div>
         </div>
 
@@ -1793,6 +1821,17 @@
           </div>
           <div class="gallery-caption">
             <span>私服約會</span>
+            <span>Illust. 繪師名</span>
+          </div>
+        </div>
+
+         <div class="gallery-item" onclick="openLightbox('images/art4.png')">
+          <div class="gallery-thumb">
+            <!-- <img src="images/art4.png" alt="委託插圖 04"> -->
+            委託插圖 04<br>（放入 art4.png 即可顯示）
+          </div>
+          <div class="gallery-caption">
+            <span>特典紀念</span>
             <span>Illust. 繪師名</span>
           </div>
         </div>
