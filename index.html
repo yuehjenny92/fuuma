@@ -1087,6 +1087,88 @@
     .portal-shake {
       animation: portalShake 0.3s ease;
     }
+    /* ==================== 【右上角懸浮迷你音樂盒（放在工具列正下方）】 ==================== */
+    .bgm-widget {
+      position: fixed;
+      top: 66px; /* 剛好接在右上角 .theme-switcher 工具列的下方 */
+      right: 20px;
+      z-index: 998;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card, rgba(20, 15, 32, 0.88));
+      border: 1px solid var(--border-color, rgba(178, 138, 255, 0.45));
+      box-shadow: 0 4px 16px var(--accent-glow, rgba(138, 180, 248, 0.25));
+      backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+      color: var(--secondary, #e9d5ff);
+      transition: all 0.3s ease;
+    }
+
+    .bgm-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 5px;
+      border-radius: 50%;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .bgm-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .bgm-title {
+      max-width: 135px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* 播放中的音符跳動動畫 */
+    .bgm-widget.playing .bgm-icon {
+      display: inline-block;
+      animation: bgmSpin 3s linear infinite;
+    }
+
+    @keyframes bgmSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 楓真視角（天使界隈水藍白）自動變色 */
+    body[data-theme="fuma"] .bgm-widget {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border-color: #7dd3fc !important;
+      color: #0369a1 !important;
+      box-shadow: 0 4px 14px rgba(125, 211, 252, 0.35) !important;
+    }
+
+    /* 尋寒視角（深灰紫煙燻粉）自動變色 */
+    body[data-theme="shunkan"] .bgm-widget {
+      background: rgba(34, 24, 46, 0.92) !important;
+      border-color: rgba(217, 130, 181, 0.55) !important;
+      color: #f3c6e0 !important;
+    }
+
+    /* 手機版位置微調，避免擋到上方換行後的工具列 */
+    @media (max-width: 768px) {
+      .bgm-widget {
+        top: 56px;
+        right: 50%;
+        transform: translateX(50%);
+        padding: 4px 10px;
+      }
+      header {
+        padding-top: 105px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1100,6 +1182,15 @@
     <button class="theme-btn" onclick="setTheme('shunkan', this)">💜 尋寒視角</button>
     <button class="theme-btn" id="secretBtn" onclick="toggleSecret()">🔒 解鎖裏設定</button>
     <button class="theme-btn" id="adminCropBtn" style="display: none;" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
+  </div>
+  <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
+  <div class="bgm-widget" id="bgmWidget">
+    <span class="bgm-icon">💿</span>
+    <span class="bgm-title" id="bgmTitle">BGM // 待機中</span>
+    <button class="bgm-btn" onclick="toggleBgm()" id="bgmPlayBtn" title="播放 / 暫停">▶</button>
+    <button class="bgm-btn" onclick="nextBgm()" title="下一首角色曲">⏭</button>
+    <!-- 隱藏的 YouTube 音源容器 -->
+    <div id="ytPlayerHidden" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></div>
   </div>
 
   <!-- ==================== 【站長專用：立繪範圍與大小調整面板】 ==================== -->
@@ -1628,6 +1719,74 @@
         void boxEl.offsetWidth; // 重新觸發震動動畫
         boxEl.classList.add("portal-shake");
       }
+    }
+    /* ==================== 【右上角 YouTube 迷你音樂盒控制】 ==================== */
+    // ★ 這裡可自由替換歌單：id 為 YouTube 網址 "v=" 後面的 11 碼代碼
+    const BGM_LIST = [
+      { title: "＃らぶしっく - 危LOVE", id: "elkd250VXF0" }
+    ];
+
+    let currentTrack = 0;
+    let ytPlayer = null;
+    let isBgmPlaying = false;
+
+    // 載入 YouTube IFrame API
+    (function loadYouTubeAPI() {
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('ytPlayerHidden', {
+        height: '1',
+        width: '1',
+        videoId: BGM_LIST[currentTrack].id,
+        playerVars: {
+          autoplay: 0,
+          loop: 1,
+          playlist: BGM_LIST[currentTrack].id
+        },
+        events: {
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.ENDED) {
+              nextBgm();
+            }
+          }
+        }
+      });
+    }
+
+    function toggleBgm() {
+      if (!ytPlayer || !ytPlayer.playVideo) return;
+      const widget = document.getElementById('bgmWidget');
+      const playBtn = document.getElementById('bgmPlayBtn');
+      const titleEl = document.getElementById('bgmTitle');
+
+      if (isBgmPlaying) {
+        ytPlayer.pauseVideo();
+        isBgmPlaying = false;
+        widget.classList.remove('playing');
+        playBtn.textContent = '▶';
+        titleEl.textContent = '已暫停';
+      } else {
+        ytPlayer.playVideo();
+        isBgmPlaying = true;
+        widget.classList.add('playing');
+        playBtn.textContent = '⏸';
+        titleEl.textContent = BGM_LIST[currentTrack].title;
+      }
+    }
+
+    function nextBgm() {
+      if (!ytPlayer || !ytPlayer.loadVideoById) return;
+      currentTrack = (currentTrack + 1) % BGM_LIST.length;
+      const track = BGM_LIST[currentTrack];
+      ytPlayer.loadVideoById(track.id);
+      isBgmPlaying = true;
+      document.getElementById('bgmWidget').classList.add('playing');
+      document.getElementById('bgmPlayBtn').textContent = '⏸';
+      document.getElementById('bgmTitle').textContent = track.title;
     }
   </script>
 </body>
