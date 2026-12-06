@@ -12,7 +12,7 @@
 
   <style>
     /* =====================================================================
-       1. 全站主題顏色設定（想微調網站色調的話，改這裡的色碼就會全站連動）
+       1. 全站主題顏色設定
        ===================================================================== */
     :root {
       /* 預設：雙人混合主題 */
@@ -40,7 +40,6 @@
       color: #334e68 !important;
     }
 
-    /* 讓原本深色模式下寫死的淺色文字，在純白水藍底色上自動轉為清晰的深海藍 */
     body[data-theme="fuma"] p,
     body[data-theme="fuma"] span,
     body[data-theme="fuma"] li,
@@ -48,7 +47,6 @@
       color: #334e68;
     }
 
-    /* 標題與強調重點維持清透的水藍漸層光澤 */
     body[data-theme="fuma"] h1,
     body[data-theme="fuma"] h2,
     body[data-theme="fuma"] h3 {
@@ -56,7 +54,26 @@
       text-shadow: 0 2px 12px rgba(125, 211, 252, 0.7);
     }
 
-    /* 所有卡片加上軟綿綿的雲朵白光暈與水藍細邊框 */
+    body[data-theme="fuma"] header h1 {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 50%, #38bdf8 100%) !important;
+      background-clip: text !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 2px 8px rgba(125, 211, 252, 0.65));
+    }
+
+    body[data-theme="fuma"] .sub-tag {
+      background: linear-gradient(135deg, #ffffff, #e0f2fe) !important;
+      border: 1px solid #7dd3fc !important;
+      color: #0284c7 !important;
+      box-shadow: 0 2px 10px rgba(125, 211, 252, 0.35) !important;
+    }
+
+    body[data-theme="fuma"] header .lead {
+      color: #334e68 !important;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+    }
+
     body[data-theme="fuma"] .card,
     body[data-theme="fuma"] .profile-card,
     body[data-theme="fuma"] .char-card,
@@ -69,7 +86,6 @@
         inset 0 0 18px rgba(255, 255, 255, 0.95) !important;
     }
 
-    /* 右上角按鈕列與畫廊愛心按鈕水藍純白化 */
     body[data-theme="fuma"] .theme-switcher {
       background: rgba(255, 255, 255, 0.88) !important;
       border-color: rgba(125, 211, 252, 0.8) !important;
@@ -94,7 +110,6 @@
       color: #38bdf8 !important;
     }
 
-    /* 底部秘密密碼框天使白藍化 */
     body[data-theme="fuma"] .secret-portal-input {
       background: #f0f9ff !important;
       border-color: #7dd3fc !important;
@@ -106,29 +121,7 @@
       border-color: #7dd3fc !important;
       color: #ffffff !important;
     }
-    /* ==================== 【🩵 楓真視角補充：清除殘留深色框 ＋ 大標題清晰漸層】 ==================== */
-    /* 1. 解除大標題原本的透明字設定，改為水藍到晴空藍的清透漸層字 */
-    body[data-theme="fuma"] header h1 {
-      background: linear-gradient(135deg, #2563eb 0%, #0284c7 50%, #38bdf8 100%) !important;
-      -webkit-background-clip: text !important;
-      -webkit-text-fill-color: transparent !important;
-      filter: drop-shadow(0 2px 8px rgba(125, 211, 252, 0.65));
-    }
 
-    /* 2. 頂部副標標籤（.sub-tag）與介紹文字（.lead） */
-    body[data-theme="fuma"] .sub-tag {
-      background: linear-gradient(135deg, #ffffff, #e0f2fe) !important;
-      border: 1px solid #7dd3fc !important;
-      color: #0284c7 !important;
-      box-shadow: 0 2px 10px rgba(125, 211, 252, 0.35) !important;
-    }
-
-    body[data-theme="fuma"] header .lead {
-      color: #334e68 !important;
-      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
-    }
-
-    /* 3. 強制把所有內層殘留的深色小框框（標籤、數值條、裏設定、時間軸、立繪底框）全部轉為水藍純白 */
     body[data-theme="fuma"] section,
     body[data-theme="fuma"] article,
     body[data-theme="fuma"] aside,
@@ -146,16 +139,6 @@
       border-color: rgba(125, 211, 252, 0.75) !important;
     }
 
-    /* 4. 避免包住 Q 版小人或立繪的透明容器多出白底框線 */
-    body[data-theme="fuma"] .chibi-mascot,
-    body[data-theme="fuma"] .gallery-wrapper,
-    body[data-theme="fuma"] .gallery-track {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-    }
-    /* ==================== 【🩵 楓真視角補充 2：LINE 對話 ＋ 小人對話框 ＋ 角色介紹下方框】 ==================== */
-    /* 1. 角色介紹下方的所有子區塊、語錄框、設定列表、屬性欄（用 background 覆蓋原本的漸層或深色底） */
     body[data-theme="fuma"] [class*="info"],
     body[data-theme="fuma"] [class*="detail"],
     body[data-theme="fuma"] [class*="quote"],
@@ -173,7 +156,6 @@
       box-shadow: 0 4px 14px rgba(125, 211, 252, 0.2) !important;
     }
 
-    /* 2. LINE 對話紀錄外框與雙方氣泡（雲朵白 × 冰水藍氣泡） */
     body[data-theme="fuma"] [class*="chat"],
     body[data-theme="fuma"] [class*="line"] {
       background: rgba(255, 255, 255, 0.92) !important;
@@ -189,7 +171,6 @@
       box-shadow: 0 2px 8px rgba(125, 211, 252, 0.25) !important;
     }
 
-    /* 3. 左右兩隻彈跳 Q 版小人的對話框氣泡（純白軟綿綿雲朵＋水藍邊框） */
     body[data-theme="fuma"] [class*="chibi"] [class*="bubble"],
     body[data-theme="fuma"] [class*="chibi"] [class*="talk"],
     body[data-theme="fuma"] [class*="chibi"] [class*="speech"],
@@ -202,22 +183,23 @@
       box-shadow: 0 4px 14px rgba(125, 211, 252, 0.45) !important;
     }
 
-    /* 確保小人對話框下方的小尖角（若用 ::after / ::before 製作）也變成白色 */
     body[data-theme="fuma"] .chibi-bubble::after,
     body[data-theme="fuma"] .speech-bubble::after {
       border-top-color: #ffffff !important;
     }
 
-    /* 4. 保護兩隻 Q 版小人圖片本身與立繪容器不要出現白底方塊 */
     body[data-theme="fuma"] .chibi-mascot,
     body[data-theme="fuma"] .chibi-mascot img,
     body[data-theme="fuma"] .char-card img,
-    body[data-theme="fuma"] .profile-card img {
+    body[data-theme="fuma"] .profile-card img,
+    body[data-theme="fuma"] .gallery-wrapper,
+    body[data-theme="fuma"] .gallery-track {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
     }
-    /* ==================== 【🩵 楓真視角補充 3：解鎖裏設定那兩個框加深一點點水藍色】 ==================== */
+
+    /* 解鎖裏設定那兩個框加深水藍色 */
     body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]),
     body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn),
     body[data-theme="fuma"] [class*="hidden-lore"],
@@ -230,7 +212,6 @@
         inset 0 0 14px rgba(255, 255, 255, 0.65) !important;
     }
 
-    /* 確保裏設定框裡面的標題與內文在稍深的水藍底上依然清晰好讀 */
     body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]) h3,
     body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]) h4,
     body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn) h3,
@@ -245,40 +226,39 @@
       color: #0f294a !important;
     }
 
-    /* ==================== 【💜 尋寒視角：深紫 × 煙燻粉 × 深灰紫地雷系主題】 ==================== */
-    body[data-theme="shunkan"] {
-      --bg-dark: #14101c;                         /* 深灰紫底色 */
-      --bg-card: rgba(34, 24, 46, 0.88);          /* 霧面深灰紫卡片 */
-      --primary: #d982b5;                         /* 煙燻玫瑰粉（主強調色） */
-      --secondary: #b794f4;                       /* 迷霧紫羅蘭（次強調色） */
-      --accent-glow: rgba(217, 130, 181, 0.38);   /* 暗粉紫光暈 */
-      --border-color: rgba(217, 130, 181, 0.48);  /* 粉紫細邊框 */
+    /* ==================== 【💜 尋寒視角 (jinn)：深紫 × 煙燻粉 × 深灰紫地雷系主題】 ==================== */
+    body[data-theme="jinn"] {
+      --bg-dark: #14101c;
+      --bg-card: rgba(34, 24, 46, 0.88);
+      --primary: #d982b5;
+      --secondary: #b794f4;
+      --accent-glow: rgba(217, 130, 181, 0.38);
+      --border-color: rgba(217, 130, 181, 0.48);
 
       background: radial-gradient(circle at 80% 15%, #261836 0%, #171122 52%, #0e0b14 100%) !important;
       color: #ede6f2 !important;
     }
 
-    /* 大標題與副標題呈現深紫到煙燻粉的冷豔漸層 */
-    body[data-theme="shunkan"] header h1 {
+    body[data-theme="jinn"] header h1 {
       background: linear-gradient(135deg, #f3c6e0 0%, #d982b5 48%, #9f7aea 100%) !important;
+      background-clip: text !important;
       -webkit-background-clip: text !important;
       -webkit-text-fill-color: transparent !important;
       filter: drop-shadow(0 2px 12px rgba(217, 130, 181, 0.45));
     }
 
-    body[data-theme="shunkan"] .sub-tag {
+    body[data-theme="jinn"] .sub-tag {
       background: rgba(38, 25, 52, 0.9) !important;
       border: 1px solid rgba(217, 130, 181, 0.55) !important;
       color: #f3c6e0 !important;
       box-shadow: 0 0 12px rgba(217, 130, 181, 0.25);
     }
 
-    /* 卡片與秘密傳送門加上深灰紫霧面與暗粉紫邊框 */
-    body[data-theme="shunkan"] .card,
-    body[data-theme="shunkan"] .profile-card,
-    body[data-theme="shunkan"] .char-card,
-    body[data-theme="shunkan"] .gallery-item,
-    body[data-theme="shunkan"] .secret-portal {
+    body[data-theme="jinn"] .card,
+    body[data-theme="jinn"] .profile-card,
+    body[data-theme="jinn"] .char-card,
+    body[data-theme="jinn"] .gallery-item,
+    body[data-theme="jinn"] .secret-portal {
       background: rgba(34, 24, 46, 0.88) !important;
       border: 1px solid rgba(217, 130, 181, 0.45) !important;
       box-shadow:
@@ -286,22 +266,21 @@
         inset 0 0 16px rgba(183, 148, 244, 0.08) !important;
     }
 
-    /* 右上角工具列與畫廊愛心按鈕同步為深灰紫配煙燻粉 */
-    body[data-theme="shunkan"] .theme-btn.active,
-    body[data-theme="shunkan"] .theme-btn:hover {
+    body[data-theme="jinn"] .theme-btn.active,
+    body[data-theme="jinn"] .theme-btn:hover {
       background: linear-gradient(135deg, rgba(217, 130, 181, 0.45), rgba(159, 122, 234, 0.45)) !important;
       border-color: #d982b5 !important;
       color: #ffffff !important;
       box-shadow: 0 0 12px rgba(217, 130, 181, 0.5) !important;
     }
 
-    body[data-theme="shunkan"] .gallery-nav {
+    body[data-theme="jinn"] .gallery-nav {
       background: rgba(34, 24, 46, 0.92) !important;
       border-color: rgba(217, 130, 181, 0.55) !important;
       color: #e89ec8 !important;
     }
 
-    body[data-theme="shunkan"] .secret-portal-btn {
+    body[data-theme="jinn"] .secret-portal-btn {
       background: linear-gradient(135deg, rgba(217, 130, 181, 0.35), rgba(159, 122, 234, 0.4)) !important;
       border-color: rgba(217, 130, 181, 0.6) !important;
     }
@@ -325,7 +304,6 @@
         repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
     }
 
-    /* 網頁最頂端的地雷系蕾絲花邊裝飾 */
     .lace-top {
       height: 14px;
       width: 100%;
@@ -521,6 +499,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       background: linear-gradient(90deg, #7dd3fc, #f3f0f8, #c084fc);
+      background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
@@ -548,7 +527,7 @@
     }
 
     /* =====================================================================
-       5. 雙人角色卡片網格（已鎖定兩欄等高與隱藏佔有欲水平切齊）
+       5. 雙人角色卡片網格（左右等高 ＋ 語錄框與按鈕水平對齊）
        ===================================================================== */
     .char-grid {
       display: grid;
@@ -577,9 +556,8 @@
 
     .char-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
     .char-card.fuuma { border-top: 3px solid #99bff2; }
-    .char-card.shunkan { border-top: 3px solid #b791e0; }
+    .char-card.jinn { border-top: 3px solid #b791e0; }
 
-    /* 立繪外框（支援點擊放大全螢幕預覽） */
     .portrait-box {
       width: 100%;
       height: 320px;
@@ -606,7 +584,6 @@
       transition: transform 0.1s ease-out;
     }
 
-    /* 右下角「代表色」膠囊標籤 */
     .color-badge {
       position: absolute;
       bottom: 10px;
@@ -620,7 +597,7 @@
     }
 
     .fuuma .color-badge { background: #99bff2; }
-    .shunkan .color-badge { background: #b791e0; }
+    .jinn .color-badge { background: #b791e0; }
 
     .char-header {
       display: flex;
@@ -633,13 +610,13 @@
 
     .char-name { font-size: 1.45rem; font-weight: 700; }
     .fuuma .char-name { color: #99bff2; }
-    .shunkan .char-name { color: #b791e0; }
+    .jinn .char-name { color: #b791e0; }
     .char-en { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.08em; }
 
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .tag { font-size: 0.78rem; padding: 3px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
 
-    /* 基本資料表格自動吸收上方高度差，推齊下方台詞與裏設定 */
+    /* 基本資料表格自動吸收上方高度差，讓下方的語錄框（.char-desc）與互動按鈕左右水平齊平 */
     .info-table { width: 100%; font-size: 0.9rem; margin-bottom: auto; }
     .info-table td { padding: 5px 0; vertical-align: top; }
     .info-label { color: var(--text-muted); width: 82px; font-weight: 500; }
@@ -654,7 +631,6 @@
       margin-bottom: 14px;
     }
 
-    /* 隱藏佔有欲框框（兩邊同時解鎖時，上緣與下緣高度強制切齊） */
     .secret-note {
       display: none;
       margin-top: 0;
@@ -808,7 +784,6 @@
       justify-content: space-between;
     }
 
-    /* 左右翻頁愛心箭頭按鈕（尖端分別朝左、朝右） */
     .gallery-nav {
       position: absolute;
       top: 50%;
@@ -895,7 +870,6 @@
       transition: transform 0.2s ease;
     }
 
-    /* 左下角楓真小人：水平翻轉面朝右邊（看向尋寒） */
     .chibi-left { left: 18px; }
     .chibi-left img { transform: scaleX(-1); }
     .chibi-left:hover img {
@@ -903,7 +877,6 @@
       transform: scaleX(-1) scale(1.05);
     }
 
-    /* 右下角尋寒小人 */
     .chibi-right { right: 18px; }
     .chibi-right:hover img {
       filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.75));
@@ -983,6 +956,7 @@
       .chibi-right { right: 8px; }
       .chibi-bubble { max-width: 150px; font-size: 0.72rem; }
     }
+
     /* 手機版懸浮工具列自適應修正 */
     @media (max-width: 768px) {
       .theme-switcher {
@@ -1008,6 +982,7 @@
         padding-top: 72px;
       }
     }
+
     /* ==================== 【底部秘密傳送門（密碼解鎖新分頁）】 ==================== */
     .secret-portal {
       margin: 45px auto 20px;
@@ -1087,10 +1062,11 @@
     .portal-shake {
       animation: portalShake 0.3s ease;
     }
+
     /* ==================== 【右上角懸浮迷你音樂盒（放在工具列正下方）】 ==================== */
     .bgm-widget {
       position: fixed;
-      top: 66px; /* 剛好接在右上角 .theme-switcher 工具列的下方 */
+      top: 66px;
       right: 20px;
       z-index: 998;
       display: flex;
@@ -1122,7 +1098,6 @@
       transform: scale(1.15);
     }
 
-    /* 加長歌名顯示視窗 */
     .bgm-title-wrap {
       width: 175px;
       overflow: hidden;
@@ -1132,7 +1107,6 @@
       -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
     }
 
-    /* 歌名預設從最左邊完整出現，不先切半 */
     .bgm-title {
       display: inline-block;
       font-size: 0.78rem;
@@ -1140,7 +1114,6 @@
       padding-left: 0;
     }
 
-    /* 只有當歌名超過視窗寬度時，才加上此 class 啟動「停留一下再平滑來回跑馬燈」 */
     .bgm-title.is-scrolling {
       animation: bgmMarqueeSmooth 11s ease-in-out infinite;
     }
@@ -1155,7 +1128,6 @@
       100% { transform: translateX(0); }
     }
 
-    /* 已播放 / 總共秒數顯示（等寬數字避免秒數跳動時寬度抖動） */
     .bgm-time {
       font-size: 0.72rem;
       font-variant-numeric: tabular-nums;
@@ -1164,7 +1136,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* 楓真視角（天使界隈水藍白）自動變色 */
     body[data-theme="fuma"] .bgm-widget {
       background: rgba(255, 255, 255, 0.9) !important;
       border-color: #7dd3fc !important;
@@ -1172,14 +1143,12 @@
       box-shadow: 0 4px 14px rgba(125, 211, 252, 0.35) !important;
     }
 
-    /* 尋寒視角（深灰紫煙燻粉）自動變色 */
-    body[data-theme="shunkan"] .bgm-widget {
+    body[data-theme="jinn"] .bgm-widget {
       background: rgba(34, 24, 46, 0.92) !important;
       border-color: rgba(217, 130, 181, 0.55) !important;
       color: #f3c6e0 !important;
     }
 
-    /* 手機版位置微調，避免擋到上方換行後的工具列 */
     @media (max-width: 768px) {
       .bgm-widget {
         top: 56px;
@@ -1191,13 +1160,14 @@
         padding-top: 105px;
       }
     }
+
     /* ==================== 【三種視角專屬背景飄浮粒子特效】 ==================== */
     .particle-layer {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none; /* 確保粒子完全不會干擾滑鼠點擊或手機滑動 */
+      pointer-events: none;
       z-index: 1;
       overflow: hidden;
     }
@@ -1210,7 +1180,6 @@
       animation: particleFall linear infinite;
     }
 
-    /* 飄落與左右輕微搖曳動畫 */
     @keyframes particleFall {
       0% {
         transform: translateY(-30px) translateX(0) rotate(0deg) scale(0.85);
@@ -1231,13 +1200,11 @@
       }
     }
 
-    /* ✦ 雙人模式：黑紫愛心與不對稱星星發光感 */
     body:not([data-theme]) .bg-particle,
     body[data-theme="dual"] .bg-particle {
       filter: drop-shadow(0 0 6px rgba(178, 138, 255, 0.65));
     }
 
-    /* 🩵 楓真視角：水藍光點圓球樣式與純淨透明羽毛光暈 */
     body[data-theme="fuma"] .bg-particle.glow-orb {
       width: var(--orb-size, 8px);
       height: var(--orb-size, 8px);
@@ -1256,9 +1223,277 @@
       filter: drop-shadow(0 2px 8px rgba(125, 211, 252, 0.85));
     }
 
-    /* 💜 尋寒視角：暗粉蝴蝶結煙燻玫瑰濾鏡（把預設亮粉蝴蝶結轉成冷豔暗粉紫） */
-    body[data-theme="shunkan"] .bg-particle.ribbon-item {
+    body[data-theme="jinn"] .bg-particle.ribbon-item {
       filter: hue-rotate(-18deg) saturate(0.75) brightness(0.85) drop-shadow(0 0 8px rgba(217, 130, 181, 0.6));
+    }
+
+    /* ==================== 【角卡內嵌互動按鈕（楓真應援 ＋ 尋寒順毛）】 ==================== */
+    .oshi-cheer-box {
+      position: relative;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(125, 211, 252, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jinn .oshi-cheer-box {
+      border-top-color: rgba(217, 130, 181, 0.38);
+    }
+
+    /* 隨機語錄氣泡（浮在按鈕正上方，不撐開卡片高度） */
+    .oshi-quote-bubble {
+      position: absolute;
+      bottom: calc(100% - 4px);
+      left: 50%;
+      width: max-content;
+      max-width: 270px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--bg-card, rgba(20, 15, 32, 0.95));
+      border: 1px solid var(--border-color, rgba(125, 211, 252, 0.65));
+      box-shadow: 0 6px 20px var(--accent-glow, rgba(125, 211, 252, 0.35));
+      backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--secondary, #e0f2fe);
+      text-align: left;
+      z-index: 30;
+      opacity: 0;
+      transform: translate(-50%, 8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .oshi-quote-bubble.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .oshi-quote-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: var(--border-color, rgba(125, 211, 252, 0.65)) transparent transparent transparent;
+    }
+
+    .oshi-mode-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .oshi-mode-tag.idol {
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+    }
+
+    .oshi-mode-tag.private {
+      background: rgba(217, 130, 181, 0.25);
+      border: 1px solid #d982b5;
+      color: #f3c6e0;
+    }
+
+    .oshi-cheer-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(16, 30, 48, 0.92), rgba(32, 22, 52, 0.92));
+      border: 1.5px solid #7dd3fc;
+      color: #e0f2fe;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(125, 211, 252, 0.35);
+      backdrop-filter: blur(8px);
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .oshi-cheer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(125, 211, 252, 0.55);
+    }
+
+    .oshi-cheer-btn:active {
+      transform: scale(0.93);
+    }
+
+    .oshi-count-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    /* 💜 初霜尋寒按鈕專屬煙燻暗粉紫配色 */
+    .oshi-cheer-btn.jinn-btn {
+      background: linear-gradient(135deg, rgba(34, 24, 46, 0.92), rgba(52, 28, 64, 0.92));
+      border-color: #d982b5;
+      color: #f3c6e0;
+      box-shadow: 0 4px 18px rgba(217, 130, 181, 0.35);
+    }
+
+    .oshi-cheer-btn.jinn-btn:hover {
+      box-shadow: 0 6px 22px rgba(217, 130, 181, 0.55);
+    }
+
+    .oshi-cheer-btn.jinn-btn .oshi-count-badge {
+      background: rgba(217, 130, 181, 0.25);
+      border-color: rgba(217, 130, 181, 0.55);
+    }
+
+    /* 點擊噴發的愛心與星星粒子 */
+    .cheer-burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 16px;
+      user-select: none;
+      animation: cheerBurstFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cheerBurstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* 🩵 楓真視角（天使界隈水藍白）自動變色 */
+    body[data-theme="fuma"] .oshi-quote-bubble {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: #7dd3fc !important;
+      color: #1e3a8a !important;
+    }
+
+    body[data-theme="fuma"] .oshi-mode-tag.idol {
+      background: #e0f2fe !important;
+      color: #0284c7 !important;
+    }
+
+    body[data-theme="fuma"] .oshi-mode-tag.private {
+      background: #fce7f3 !important;
+      border-color: #f472b6 !important;
+      color: #be185d !important;
+    }
+
+    body[data-theme="fuma"] .oshi-cheer-btn {
+      background: linear-gradient(135deg, #ffffff, #e0f2fe) !important;
+      border-color: #38bdf8 !important;
+      color: #0369a1 !important;
+      box-shadow: 0 4px 16px rgba(125, 211, 252, 0.45) !important;
+    }
+
+    body[data-theme="fuma"] .oshi-count-badge {
+      background: #7dd3fc !important;
+      color: #ffffff !important;
+    }
+
+    body[data-theme="fuma"] .oshi-cheer-btn.jinn-btn {
+      background: linear-gradient(135deg, #ffffff, #fce7f3) !important;
+      border-color: #f472b6 !important;
+      color: #9d174d !important;
+    }
+
+    body[data-theme="fuma"] .oshi-cheer-btn.jinn-btn .oshi-count-badge {
+      background: #f472b6 !important;
+      color: #ffffff !important;
+    }
+
+    /* 💜 尋寒視角（深灰紫煙燻粉）自動變色 */
+    body[data-theme="jinn"] .oshi-cheer-btn {
+      background: linear-gradient(135deg, rgba(34, 24, 46, 0.94), rgba(50, 30, 62, 0.94)) !important;
+      border-color: #d982b5 !important;
+      color: #f3c6e0 !important;
+    }
+
+    body[data-theme="jinn"] .oshi-count-badge {
+      background: rgba(217, 130, 181, 0.28) !important;
+      border-color: #d982b5 !important;
+      color: #ffffff !important;
+    }
+    /* ==================== 【左上角：背景粒子開關按鈕】 ==================== */
+    .particle-toggle-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 12, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .particle-toggle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* 粒子關閉時的暗淡狀態 */
+    .particle-toggle-btn.off {
+      opacity: 0.6;
+      color: var(--text-muted);
+    }
+
+    /* 🩵 楓真視角（水藍白天使界隈）自動變色 */
+    body[data-theme="fuma"] .particle-toggle-btn {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(125, 211, 252, 0.8) !important;
+      color: #0369a1 !important;
+      box-shadow: 0 4px 14px rgba(125, 211, 252, 0.35) !important;
+    }
+
+    /* 💜 尋寒視角（深灰紫煙燻粉）自動變色 */
+    body[data-theme="jinn"] .particle-toggle-btn {
+      background: rgba(34, 24, 46, 0.9) !important;
+      border-color: rgba(217, 130, 181, 0.5) !important;
+      color: #f3c6e0 !important;
+    }
+
+    /* 手機版微調：避免與上方置中工具列重疊，自動移到音樂盒下方左側 */
+    @media (max-width: 768px) {
+      .particle-toggle-btn {
+        top: 96px;
+        left: 12px;
+        padding: 5px 10px;
+        font-size: 0.74rem;
+      }
     }
   </style>
 </head>
@@ -1268,15 +1503,21 @@
   <!-- 網頁頂部蕾絲裝飾條 -->
   <div class="lace-top"></div>
 
- <!-- ==================== 【右上角懸浮工具列：視角切換 ＋ 解鎖裏設定 ＋ 調圖】 ==================== -->
+  <!-- ==================== 【左上角懸浮按鈕：背景粒子開關】 ==================== -->
+  <button type="button" class="particle-toggle-btn" id="particleToggleBtn" onclick="toggleParticles()" title="開啟或關閉背景飄浮粒子特效">
+    ✦ 粒子：開
+  </button>
+
+  <!-- ==================== 【右上角懸浮工具列：視角切換 ＋ 解鎖裏設定 ＋ 調圖】 ==================== -->
   <div class="theme-switcher">
     <button class="theme-btn active" onclick="setTheme('dual', this)">✦ 雙人</button>
     <button class="theme-btn" onclick="setTheme('fuma', this)">🩵 楓真視角</button>
-    <button class="theme-btn" onclick="setTheme('shunkan', this)">💜 尋寒視角</button>
+    <button class="theme-btn" onclick="setTheme('jinn', this)">💜 尋寒視角</button>
     <button class="theme-btn" id="secretBtn" onclick="toggleSecret()">🔒 解鎖裏設定</button>
     <button class="theme-btn" id="adminCropBtn" style="display: none;" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
   </div>
- <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
+
+  <!-- ==================== 【右上角懸浮迷你音樂盒】 ==================== -->
   <div class="bgm-widget" id="bgmWidget">
     <span class="bgm-icon">💿</span>
     <div class="bgm-title-wrap" id="bgmTitleWrap">
@@ -1298,7 +1539,7 @@
 
     <div class="crop-tabs">
       <button class="crop-tab active" id="tabFuuma" onclick="selectTarget('fuuma')">🩵 調整楓真</button>
-      <button class="crop-tab" id="tabShunkan" onclick="selectTarget('shunkan')">💜 調整尋寒</button>
+      <button class="crop-tab" id="tabJinn" onclick="selectTarget('jinn')">💜 調整尋寒</button>
     </div>
 
     <div class="crop-row">
@@ -1387,18 +1628,30 @@
           <strong>🩵 楓真的隱藏佔有欲：</strong><br>
           雖然平時軟萌愛撒嬌，但看到尋寒在學校和別人走太近時會默默吃醋，用委屈巴巴的眼神討親親，直到對方身上沾滿自己的氣息才肯罷休。「尋寒只能看著我一個人喔，畢竟我是妳專屬的偶像嘛。」
         </div>
+
+        <!-- 🩵 內嵌式地下偶像應援按鈕 -->
+        <div class="oshi-cheer-box">
+          <div class="oshi-quote-bubble" id="oshiQuoteBubble">
+            <div id="oshiModeTag" class="oshi-mode-tag idol">✦ 台上營業模式</div>
+            <div id="oshiQuoteText">今天也謝謝你來看我喔～♥</div>
+          </div>
+          <button type="button" class="oshi-cheer-btn" id="oshiCheerBtn" onclick="triggerFumaCheer(event)">
+            <span>🩵 應援楓真 ♥</span>
+            <span class="oshi-count-badge" id="oshiCheerCount">0</span>
+          </button>
+        </div>
       </article>
 
       <!-- ==================== 【初霜尋寒 區塊】 ==================== -->
-      <article class="char-card shunkan">
+      <article class="char-card jinn">
         <div class="portrait-box" onclick="openLightbox(this.querySelector('img').src)" title="點擊放大檢視全圖">
-          <img id="img-shunkan" src="images/jinn_crepe_half_cp.png" alt="初霜尋寒立繪" style="object-fit: cover; object-position: 50% 5%; transform: scale(1.00);">
+          <img id="img-jinn" src="images/jinn_crepe_half_cp.png" alt="初霜尋寒立繪" style="object-fit: cover; object-position: 50% 5%; transform: scale(1.00);">
           <span class="color-badge">代表色：紫 #b791e0</span>
         </div>
 
         <div class="char-header">
           <h2 class="char-name">初霜 尋寒</h2>
-          <span class="char-en">UISHIMO SHUNKAN</span>
+          <span class="char-en">UISHIMO JINN</span>
         </div>
 
         <div class="tag-list">
@@ -1431,6 +1684,18 @@
         <div class="secret-note">
           <strong>💜 尋寒的隱藏佔有欲：</strong><br>
           表面上冷靜支持楓真的地下偶像事業，其實在台下看著其他粉絲對他比愛心時心裡會忌妒。在追星帳會炫耀各種限量周邊讓同擔羨慕，讓自己覺得是獨特的。
+        </div>
+
+        <!-- 💜 內嵌式尋寒順毛互動按鈕 -->
+        <div class="oshi-cheer-box">
+          <div class="oshi-quote-bubble" id="jinnQuoteBubble">
+            <div id="jinnModeTag" class="oshi-mode-tag private">❄️ 表面冷靜疏離</div>
+            <div id="jinnQuoteText">……別靠太近，我只是剛好順路而已。</div>
+          </div>
+          <button type="button" class="oshi-cheer-btn jinn-btn" id="jinnCheerBtn" onclick="triggerJinnCheer(event)">
+            <span>💜 順毛尋寒 ♥</span>
+            <span class="oshi-count-badge" id="jinnCheerCount">0</span>
+          </button>
         </div>
       </article>
     </section>
@@ -1474,7 +1739,7 @@
 
     <div class="divider">† ARTWORKS & COMMISSIONS †</div>
 
-    <!-- ==================== 【畫廊與委託展示區（支援左右滑動）】 ==============ㄕ===== -->
+    <!-- ==================== 【畫廊與委託展示區（支援左右滑動）】 ==================== -->
     <div class="gallery-wrapper">
       <button class="gallery-nav prev" onclick="scrollGallery(-1)" title="上一張">♥</button>
 
@@ -1493,7 +1758,6 @@
         <div class="gallery-item" onclick="openLightbox('images/fuuma_sgbb_idol.PNG')">
           <div class="gallery-thumb">
             <img src="images/fuuma_sgbb_idol.PNG" alt="服設展示"> 
-            
           </div>
           <div class="gallery-caption">
             <span>服設展示</span>
@@ -1504,7 +1768,6 @@
         <div class="gallery-item" onclick="openLightbox('images/fuuma_crepe_4n_3.JPG')">
           <div class="gallery-thumb">
             <img src="images/fuuma_crepe_4n_3.JPG" alt="委託插圖">
-            
           </div>
           <div class="gallery-caption">
             <span>委託</span>
@@ -1550,25 +1813,24 @@
     </div>
 
     <footer>
-    <!-- ==================== 【底部秘密密碼傳送門】 ==================== -->
-    <div class="secret-portal" id="secretPortalBox">
-      <div class="secret-portal-title">† SECRET ARCHIVE // 暗號驗證 †</div>
-      <div class="secret-portal-form">
-        <input
-          type="password"
-          id="secretPortalInput"
-          class="secret-portal-input"
-          placeholder="輸入通關暗號..."
-          onkeydown="if(event.key === 'Enter') checkSecretPortal()"
-        />
-        <button type="button" class="secret-portal-btn" onclick="checkSecretPortal()">開啟</button>
+      <!-- ==================== 【底部秘密密碼傳送門】 ==================== -->
+      <div class="secret-portal" id="secretPortalBox">
+        <div class="secret-portal-title">† SECRET ARCHIVE // 暗號驗證 †</div>
+        <div class="secret-portal-form">
+          <input
+            type="password"
+            id="secretPortalInput"
+            class="secret-portal-input"
+            placeholder="輸入通關暗號..."
+            onkeydown="if(event.key === 'Enter') checkSecretPortal()"
+          />
+          <button type="button" class="secret-portal-btn" onclick="checkSecretPortal()">開啟</button>
+        </div>
+        <div class="secret-portal-msg" id="secretPortalMsg"></div>
       </div>
-      <div class="secret-portal-msg" id="secretPortalMsg"></div>
-    </div>
 
-    <!-- 你原本 footer 裡的文字（例如角色版權或製作資訊）保留在這裡 -->
-    <p>© 音無楓真 × 初霜尋寒</p>
-  </footer>
+      <p>© 音無楓真 × 初霜尋寒</p>
+    </footer>
   </div>
 
   <!-- 點擊圖片時跳出的全螢幕放大燈箱 -->
@@ -1581,7 +1843,7 @@
     <img src="images/fuuma_fb_q_web.PNG" alt="楓真Q版小人">
   </div>
 
-  <div class="chibi-mascot chibi-right" onclick="jumpChibi(this, 'shunkan')" title="點我聽尋寒說話！">
+  <div class="chibi-mascot chibi-right" onclick="jumpChibi(this, 'jinn')" title="點我聽尋寒說話！">
     <img src="images/jinn_fb_q_web.PNG" alt="尋寒Q版小人">
   </div>
 
@@ -1637,7 +1899,7 @@
     let currentTarget = 'fuuma';
     const cropState = {
       fuuma: { fit: 'cover', zoom: 100, x: 50, y: 0 },
-      shunkan: { fit: 'cover', zoom: 100, x: 50, y: 5 }
+      jinn: { fit: 'cover', zoom: 100, x: 50, y: 5 }
     };
 
     function toggleCropPanel() {
@@ -1647,7 +1909,7 @@
     function selectTarget(target) {
       currentTarget = target;
       document.getElementById('tabFuuma').classList.toggle('active', target === 'fuuma');
-      document.getElementById('tabShunkan').classList.toggle('active', target === 'shunkan');
+      document.getElementById('tabJinn').classList.toggle('active', target === 'jinn');
       
       const s = cropState[target];
       document.getElementById('fitSelect').value = s.fit;
@@ -1690,7 +1952,7 @@
     function copyCropCode() {
       const text = document.getElementById('cropOutput').textContent;
       navigator.clipboard.writeText(text).then(() => {
-        alert('已複製！請用 Ctrl+F 搜尋 img-fuuma（或 img-shunkan），貼上取代原本的 style="..." 即可永久保存。');
+        alert('已複製！請用 Ctrl+F 搜尋 img-fuuma（或 img-jinn），貼上取代原本的 style="..." 即可永久保存。');
       });
     }
 
@@ -1706,7 +1968,7 @@
           '嘿嘿，被妳發現我在偷看妳了♡'
         ]
       },
-      shunkan: {
+      jinn: {
         color: '#b791e0',
         quotes: [
           '……別跑太急，小心跌倒。',
@@ -1752,19 +2014,16 @@
         if (bubble.parentNode) bubble.remove();
       }, 2600);
     }
-    /* 功能 G：站長專用「✂️ 調圖」按鈕隱藏暗門
-       方法 1：在網址後面加上 ?edit（例如 index.html?edit 或 github.io/fuuma/?edit）
-       方法 2：對著網頁最上面的大標題「音無楓真 × 初霜尋寒」快速連點 5 下 */
+
+    /* 功能 G：站長專用「✂️ 調圖」按鈕隱藏暗門 */
     (function initAdminMode() {
       const cropBtn = document.getElementById('adminCropBtn');
       if (!cropBtn) return;
 
-      // 檢查網址是否包含 ?edit
       if (window.location.search.includes('edit')) {
         cropBtn.style.display = 'flex';
       }
 
-      // 大標題連點 5 下切換顯示或隱藏
       const mainTitle = document.querySelector('header h1');
       let clickCount = 0;
       let clickTimer = null;
@@ -1787,10 +2046,11 @@
         });
       }
     })();
+
     /* ==================== 【底部秘密密碼傳送門邏輯】 ==================== */
     function checkSecretPortal() {
-      const CORRECT_PASS = "nyanchu<3"; // ★ 這裡改成你設定的密碼（區分大小寫）
-      const TARGET_URL = "https://diamond-banjo-5a3.notion.site/1b5f3e625004807a9476e93f0a104c9b?source=copy_link"; // ★ 這裡改成你要新開分頁前往的網站網址
+      const CORRECT_PASS = "nyanchu<3";
+      const TARGET_URL = "https://diamond-banjo-5a3.notion.site/1b5f3e625004807a9476e93f0a104c9b?source=copy_link";
 
       const inputEl = document.getElementById("secretPortalInput");
       const msgEl = document.getElementById("secretPortalMsg");
@@ -1802,7 +2062,6 @@
         msgEl.textContent = "✦ 驗證通過，正在開啟新分頁...";
         inputEl.value = "";
 
-        // 在全新分頁開啟指定網站
         window.open(TARGET_URL, "_blank", "noopener,noreferrer");
 
         setTimeout(() => {
@@ -1812,10 +2071,11 @@
         msgEl.style.color = "#ff8fa3";
         msgEl.textContent = "✖ 暗號錯誤，拒絕存取";
         boxEl.classList.remove("portal-shake");
-        void boxEl.offsetWidth; // 重新觸發震動動畫
+        void boxEl.offsetWidth;
         boxEl.classList.add("portal-shake");
       }
     }
+
     /* ==================== 【右上角 YouTube 迷你音樂盒控制（含秒數與智慧跑馬燈）】 ==================== */
     const BGM_LIST = [
       { title: "＃らぶしっく - 危LOVE", id: "elkd250VXF0" }
@@ -1826,14 +2086,12 @@
     let isBgmPlaying = false;
     let bgmTimer = null;
 
-    // 載入 YouTube IFrame API
     (function loadYouTubeAPI() {
       const tag = document.createElement('script');
       tag.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(tag);
     })();
 
-    // 格式化秒數為 分:秒（例如 01:25）
     function formatBgmTime(sec) {
       if (!sec || isNaN(sec) || sec < 0) return "00:00";
       const m = Math.floor(sec / 60);
@@ -1841,7 +2099,6 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // 設定歌名並自動判斷是否需要跑馬燈
     function setBgmTitleText(text) {
       const wrap = document.getElementById('bgmTitleWrap');
       const titleEl = document.getElementById('bgmTitle');
@@ -1859,7 +2116,6 @@
       });
     }
 
-    // 啟動或停止每秒時間更新
     function startBgmTimer() {
       stopBgmTimer();
       bgmTimer = setInterval(updateBgmProgress, 500);
@@ -1942,12 +2198,12 @@
       document.getElementById('bgmTime').textContent = '00:00 / 00:00';
       setBgmTitleText(track.title);
     }
+
     /* ==================== 【視角專屬背景粒子生成器】 ==================== */
     (function initThemeParticles() {
       const layer = document.getElementById('particleLayer');
       if (!layer) return;
 
-      // 三種視角的粒子素材設定
       const THEME_PARTICLES = {
         dual: [
           { char: '🖤', color: '#a855f7', size: '14px' },
@@ -1957,16 +2213,13 @@
           { char: '⋆', color: '#d8b4fe', size: '18px' }
         ],
         fuma: [
-          // 純淨去背天使羽毛向量圖
           { svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5C15 4 9.5 8.5 7 15.5L4 20.5L6.5 18.5C11.5 17.5 16.5 13 19.5 7.5C20.2 6.2 20.5 4.8 20.5 3.5Z" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="0.8"/><defs><linearGradient id="wingGrad" x1="4" y1="20" x2="20" y2="3"><stop stop-color="#bae6fd"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>`, type: 'feather' },
-          // 純淨水藍細閃四芒星
           { char: '✦', type: 'feather', color: '#38bdf8', size: '15px' },
           { char: '✧', type: 'feather', color: '#7dd3fc', size: '12px' },
-          // 柔和發光水藍光點
           { type: 'orb', size: '9px' },
           { type: 'orb', size: '13px' }
         ],
-        shunkan: [
+        jinn: [
           { char: '🎀', type: 'ribbon', size: '17px' },
           { char: '🎀', type: 'ribbon', size: '13px' },
           { char: '✦', type: 'ribbon', color: '#d982b5', size: '14px' },
@@ -1979,7 +2232,6 @@
         const pool = THEME_PARTICLES[mode];
         layer.innerHTML = '';
 
-        // 畫面同時維持 22 個輕盈粒子（不佔效能且氛圍剛好）
         const count = window.innerWidth < 768 ? 14 : 22;
 
         for (let i = 0; i < count; i++) {
@@ -2001,10 +2253,9 @@
             if (item.color) el.style.color = item.color;
           }
 
-          // 隨機水平位置、飄落速度、延遲與左右搖曳幅度
           const leftPos = Math.random() * 100;
-          const duration = 9 + Math.random() * 10; // 9~19 秒緩慢飄落
-          const delay = -(Math.random() * 15);     // 負延遲讓一載入畫面就有粒子在空中
+          const duration = 9 + Math.random() * 10;
+          const delay = -(Math.random() * 15);
           const sway = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 35);
           const opacity = 0.45 + Math.random() * 0.4;
 
@@ -2018,10 +2269,8 @@
         }
       }
 
-      // 初始載入時產生雙人模式粒子
       renderParticles(document.body.getAttribute('data-theme') || 'dual');
 
-      // 自動監聽右上角視角切換，一換主題立刻切換對應粒子
       const observer = new MutationObserver((mutations) => {
         for (const m of mutations) {
           if (m.attributeName === 'data-theme') {
@@ -2031,6 +2280,170 @@
       });
       observer.observe(document.body, { attributes: true });
     })();
+
+    /* ==================== 【音無楓真：地下偶像應援打 Call 與雙面語錄】 ==================== */
+    const FUMA_QUOTES = [
+      { mode: "idol", label: "✦ 台上營業模式", text: "「大家今天的水藍應援棒也超耀眼！楓真最喜歡你們了～♥」" },
+      { mode: "idol", label: "✦ 台上營業模式", text: "「握手會排隊辛苦啦！來，比個愛心合照吧 ✦」" },
+      { mode: "idol", label: "✦ 台上營業模式", text: "「下一首安可曲也要大聲喊我的名字喔！約好了！」" },
+      { mode: "idol", label: "✦ 台上營業模式", text: "「能成為你的推真是太好了，今天也要給你滿滿的偶像魔法 🩵」" },
+      { mode: "private", label: "🐾 台下撒嬌模式", text: "「……尋寒，剛才在台上好累，快抱抱我充電……（埋進肩膀）」" },
+      { mode: "private", label: "🐾 台下撒嬌模式", text: "「剛剛台下粉絲好多，但我整場眼神都只在找妳一個人而已喔。」" },
+      { mode: "private", label: "🐾 台下撒嬌模式", text: "「營業笑容好累喔，只有跟尋寒待在一起的時候才不用裝乖……」" },
+      { mode: "private", label: "🐾 台下撒嬌模式", text: "「妳今天有乖乖看我表演嗎？不准看別的成員，只能推我！」" }
+    ];
+
+    let fumaCheerCount = parseInt(localStorage.getItem("fuuma_cheer_count") || "0", 10);
+    let quoteHideTimer = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const countEl = document.getElementById("oshiCheerCount");
+      if (countEl) countEl.textContent = fumaCheerCount;
+    });
+
+    function triggerFumaCheer(e) {
+      fumaCheerCount += 1;
+      localStorage.setItem("fuuma_cheer_count", fumaCheerCount);
+      const countEl = document.getElementById("oshiCheerCount");
+      if (countEl) countEl.textContent = fumaCheerCount;
+
+      const theme = document.body.getAttribute("data-theme") || "dual";
+      const burstIcons = theme === "fuma"
+        ? ["🩵", "🤍", "✦", "✧", "🪽"]
+        : theme === "jinn"
+        ? ["💜", "🎀", "🩷", "✦", "🖤"]
+        : ["🩵", "💜", "✦", "🖤", "✧"];
+
+      const btn = document.getElementById("oshiCheerBtn");
+      const rect = btn.getBoundingClientRect();
+      const startX = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+      const startY = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement("span");
+        p.className = "cheer-burst-particle";
+        p.textContent = burstIcons[Math.floor(Math.random() * burstIcons.length)];
+        p.style.left = `${startX}px`;
+        p.style.top = `${startY}px`;
+
+        const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 1.8;
+        const dist = 55 + Math.random() * 75;
+        p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+        p.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 960);
+      }
+
+      const pick = FUMA_QUOTES[Math.floor(Math.random() * FUMA_QUOTES.length)];
+      const bubble = document.getElementById("oshiQuoteBubble");
+      const tagEl = document.getElementById("oshiModeTag");
+      const textEl = document.getElementById("oshiQuoteText");
+
+      if (bubble && tagEl && textEl) {
+        tagEl.textContent = pick.label;
+        tagEl.className = `oshi-mode-tag ${pick.mode}`;
+        textEl.textContent = pick.text;
+        bubble.classList.add("show");
+
+        clearTimeout(quoteHideTimer);
+        quoteHideTimer = setTimeout(() => {
+          bubble.classList.remove("show");
+        }, 4200);
+      }
+    }
+
+    /* ==================== 【初霜尋寒 (Jinn)：表面冷靜 vs. 私下溫柔佔有欲語錄】 ==================== */
+    const JINN_QUOTES = [
+      { mode: "idol", label: "❄️ 表面冷靜疏離", text: "「……別靠太近，我只是剛好順路買了兩杯而已。」" },
+      { mode: "idol", label: "❄️ 表面冷靜疏離", text: "「舞台上的樣子很耀眼？……還行吧，勉強及格。」" },
+      { mode: "idol", label: "❄️ 表面冷靜疏離", text: "「頭髮亂了。站好，我幫你理一下，別亂動。」" },
+      { mode: "private", label: "🖤 私下溫柔佔有欲", text: "「……嗯，過來吧。我買了你喜歡喝的飲料，別跑太急。」" },
+      { mode: "private", label: "🖤 私下溫柔佔有欲", text: "「剛剛台下那些視線真礙眼……下了台，你只能看著我。」" },
+      { mode: "private", label: "🖤 私下溫柔佔有欲", text: "「累了就靠過來，這裡沒有別人，不用再對任何人笑了。」" }
+    ];
+
+    let jinnCheerCount = parseInt(localStorage.getItem("jinn_cheer_count") || "0", 10);
+    let jinnQuoteTimer = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const countEl = document.getElementById("jinnCheerCount");
+      if (countEl) countEl.textContent = jinnCheerCount;
+    });
+
+    function triggerJinnCheer(e) {
+      jinnCheerCount += 1;
+      localStorage.setItem("jinn_cheer_count", jinnCheerCount);
+      const countEl = document.getElementById("jinnCheerCount");
+      if (countEl) countEl.textContent = jinnCheerCount;
+
+      const burstIcons = ["💜", "🎀", "🖤", "✦", "🩷"];
+      const btn = document.getElementById("jinnCheerBtn");
+      const rect = btn.getBoundingClientRect();
+      const startX = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+      const startY = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement("span");
+        p.className = "cheer-burst-particle";
+        p.textContent = burstIcons[Math.floor(Math.random() * burstIcons.length)];
+        p.style.left = `${startX}px`;
+        p.style.top = `${startY}px`;
+
+        const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 1.8;
+        const dist = 55 + Math.random() * 75;
+        p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+        p.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 960);
+      }
+
+      const pick = JINN_QUOTES[Math.floor(Math.random() * JINN_QUOTES.length)];
+      const bubble = document.getElementById("jinnQuoteBubble");
+      const tagEl = document.getElementById("jinnModeTag");
+      const textEl = document.getElementById("jinnQuoteText");
+
+      if (bubble && tagEl && textEl) {
+        tagEl.textContent = pick.label;
+        tagEl.className = `oshi-mode-tag ${pick.mode}`;
+        textEl.textContent = pick.text;
+        bubble.classList.add("show");
+
+        clearTimeout(jinnQuoteTimer);
+        jinnQuoteTimer = setTimeout(() => {
+          bubble.classList.remove("show");
+        }, 4200);
+      }
+    }
+    /* ==================== 【左上角：背景粒子開關控制】 ==================== */
+    let particlesEnabled = localStorage.getItem("particles_enabled") !== "false";
+
+    function applyParticleState() {
+      const layer = document.getElementById("particleLayer");
+      const btn = document.getElementById("particleToggleBtn");
+      if (!layer || !btn) return;
+
+      if (particlesEnabled) {
+        layer.style.display = "block";
+        btn.classList.remove("off");
+        btn.textContent = "✦ 粒子：開";
+      } else {
+        layer.style.display = "none";
+        btn.classList.add("off");
+        btn.textContent = "✧ 粒子：關";
+      }
+    }
+
+    function toggleParticles() {
+      particlesEnabled = !particlesEnabled;
+      localStorage.setItem("particles_enabled", particlesEnabled);
+      applyParticleState();
+    }
+
+    document.addEventListener("DOMContentLoaded", applyParticleState);
   </script>
 </body>
 </html>
