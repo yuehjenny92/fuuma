@@ -154,6 +154,69 @@
       border: none !important;
       box-shadow: none !important;
     }
+    /* ==================== 【🩵 楓真視角補充 2：LINE 對話 ＋ 小人對話框 ＋ 角色介紹下方框】 ==================== */
+    /* 1. 角色介紹下方的所有子區塊、語錄框、設定列表、屬性欄（用 background 覆蓋原本的漸層或深色底） */
+    body[data-theme="fuma"] [class*="info"],
+    body[data-theme="fuma"] [class*="detail"],
+    body[data-theme="fuma"] [class*="quote"],
+    body[data-theme="fuma"] [class*="desc"],
+    body[data-theme="fuma"] [class*="trait"],
+    body[data-theme="fuma"] [class*="spec"],
+    body[data-theme="fuma"] [class*="panel"],
+    body[data-theme="fuma"] [class*="content"],
+    body[data-theme="fuma"] [class*="grid"] > div,
+    body[data-theme="fuma"] .char-card > div,
+    body[data-theme="fuma"] .profile-card > div {
+      background: rgba(240, 249, 255, 0.9) !important;
+      border-color: rgba(125, 211, 252, 0.75) !important;
+      color: #334e68 !important;
+      box-shadow: 0 4px 14px rgba(125, 211, 252, 0.2) !important;
+    }
+
+    /* 2. LINE 對話紀錄外框與雙方氣泡（雲朵白 × 冰水藍氣泡） */
+    body[data-theme="fuma"] [class*="chat"],
+    body[data-theme="fuma"] [class*="line"] {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: #7dd3fc !important;
+      color: #334e68 !important;
+    }
+
+    body[data-theme="fuma"] [class*="msg"],
+    body[data-theme="fuma"] [class*="message"] {
+      background: linear-gradient(135deg, #e0f2fe, #ffffff) !important;
+      border: 1px solid #bae6fd !important;
+      color: #1e3a8a !important;
+      box-shadow: 0 2px 8px rgba(125, 211, 252, 0.25) !important;
+    }
+
+    /* 3. 左右兩隻彈跳 Q 版小人的對話框氣泡（純白軟綿綿雲朵＋水藍邊框） */
+    body[data-theme="fuma"] [class*="chibi"] [class*="bubble"],
+    body[data-theme="fuma"] [class*="chibi"] [class*="talk"],
+    body[data-theme="fuma"] [class*="chibi"] [class*="speech"],
+    body[data-theme="fuma"] [class*="chibi"] [class*="text"],
+    body[data-theme="fuma"] .chibi-bubble,
+    body[data-theme="fuma"] .speech-bubble {
+      background: #ffffff !important;
+      border: 1.5px solid #7dd3fc !important;
+      color: #0369a1 !important;
+      box-shadow: 0 4px 14px rgba(125, 211, 252, 0.45) !important;
+    }
+
+    /* 確保小人對話框下方的小尖角（若用 ::after / ::before 製作）也變成白色 */
+    body[data-theme="fuma"] .chibi-bubble::after,
+    body[data-theme="fuma"] .speech-bubble::after {
+      border-top-color: #ffffff !important;
+    }
+
+    /* 4. 保護兩隻 Q 版小人圖片本身與立繪容器不要出現白底方塊 */
+    body[data-theme="fuma"] .chibi-mascot,
+    body[data-theme="fuma"] .chibi-mascot img,
+    body[data-theme="fuma"] .char-card img,
+    body[data-theme="fuma"] .profile-card img {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
 
     /* 切換到「尋寒視角」時套用的暗紫主題 */
     body[data-theme="shunkan"] {
