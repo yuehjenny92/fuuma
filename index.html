@@ -1191,9 +1191,80 @@
         padding-top: 105px;
       }
     }
+    /* ==================== 【三種視角專屬背景飄浮粒子特效】 ==================== */
+    .particle-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* 確保粒子完全不會干擾滑鼠點擊或手機滑動 */
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-particle {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      opacity: 0;
+      animation: particleFall linear infinite;
+    }
+
+    /* 飄落與左右輕微搖曳動畫 */
+    @keyframes particleFall {
+      0% {
+        transform: translateY(-30px) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--p-opacity, 0.75);
+      }
+      50% {
+        transform: translateY(50vh) translateX(var(--sway, 25px)) rotate(180deg) scale(1);
+      }
+      88% {
+        opacity: var(--p-opacity, 0.75);
+      }
+      100% {
+        transform: translateY(108vh) translateX(calc(var(--sway, 25px) * -0.6)) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* ✦ 雙人模式：黑紫愛心與不對稱星星發光感 */
+    body:not([data-theme]) .bg-particle,
+    body[data-theme="dual"] .bg-particle {
+      filter: drop-shadow(0 0 6px rgba(178, 138, 255, 0.65));
+    }
+
+    /* 🩵 楓真視角：水藍光點圓球樣式與純淨透明羽毛光暈 */
+    body[data-theme="fuma"] .bg-particle.glow-orb {
+      width: var(--orb-size, 8px);
+      height: var(--orb-size, 8px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 10%, #7dd3fc 65%, transparent 100%) !important;
+      border: none !important;
+      box-shadow: 0 0 10px #7dd3fc, 0 0 18px rgba(56, 189, 248, 0.6) !important;
+    }
+
+    body[data-theme="fuma"] .bg-particle.feather-item {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #38bdf8 !important;
+      filter: drop-shadow(0 2px 8px rgba(125, 211, 252, 0.85));
+    }
+
+    /* 💜 尋寒視角：暗粉蝴蝶結煙燻玫瑰濾鏡（把預設亮粉蝴蝶結轉成冷豔暗粉紫） */
+    body[data-theme="shunkan"] .bg-particle.ribbon-item {
+      filter: hue-rotate(-18deg) saturate(0.75) brightness(0.85) drop-shadow(0 0 8px rgba(217, 130, 181, 0.6));
+    }
   </style>
 </head>
 <body>
+  <!-- 背景飄浮粒子層 -->
+  <div class="particle-layer" id="particleLayer"></div>
   <!-- 網頁頂部蕾絲裝飾條 -->
   <div class="lace-top"></div>
 
@@ -1871,6 +1942,95 @@
       document.getElementById('bgmTime').textContent = '00:00 / 00:00';
       setBgmTitleText(track.title);
     }
+    /* ==================== 【視角專屬背景粒子生成器】 ==================== */
+    (function initThemeParticles() {
+      const layer = document.getElementById('particleLayer');
+      if (!layer) return;
+
+      // 三種視角的粒子素材設定
+      const THEME_PARTICLES = {
+        dual: [
+          { char: '🖤', color: '#a855f7', size: '14px' },
+          { char: '💜', color: '#c084fc', size: '14px' },
+          { char: '✦', color: '#e9d5ff', size: '16px' },
+          { char: '✧', color: '#93c5fd', size: '13px' },
+          { char: '⋆', color: '#d8b4fe', size: '18px' }
+        ],
+        fuma: [
+          // 純淨去背天使羽毛向量圖
+          { svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5C15 4 9.5 8.5 7 15.5L4 20.5L6.5 18.5C11.5 17.5 16.5 13 19.5 7.5C20.2 6.2 20.5 4.8 20.5 3.5Z" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="0.8"/><defs><linearGradient id="wingGrad" x1="4" y1="20" x2="20" y2="3"><stop stop-color="#bae6fd"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>`, type: 'feather' },
+          // 純淨水藍細閃四芒星
+          { char: '✦', type: 'feather', color: '#38bdf8', size: '15px' },
+          { char: '✧', type: 'feather', color: '#7dd3fc', size: '12px' },
+          // 柔和發光水藍光點
+          { type: 'orb', size: '9px' },
+          { type: 'orb', size: '13px' }
+        ],
+        shunkan: [
+          { char: '🎀', type: 'ribbon', size: '17px' },
+          { char: '🎀', type: 'ribbon', size: '13px' },
+          { char: '✦', type: 'ribbon', color: '#d982b5', size: '14px' },
+          { char: '♡', type: 'ribbon', color: '#e89ec8', size: '15px' }
+        ]
+      };
+
+      function renderParticles(themeName) {
+        const mode = THEME_PARTICLES[themeName] ? themeName : 'dual';
+        const pool = THEME_PARTICLES[mode];
+        layer.innerHTML = '';
+
+        // 畫面同時維持 22 個輕盈粒子（不佔效能且氛圍剛好）
+        const count = window.innerWidth < 768 ? 14 : 22;
+
+        for (let i = 0; i < count; i++) {
+          const item = pool[Math.floor(Math.random() * pool.length)];
+          const el = document.createElement('span');
+          el.className = 'bg-particle';
+
+          if (item.type === 'orb') {
+            el.classList.add('glow-orb');
+            el.style.setProperty('--orb-size', item.size);
+          } else if (item.svg) {
+            el.classList.add('feather-item');
+            el.innerHTML = item.svg;
+          } else {
+            if (item.type === 'feather') el.classList.add('feather-item');
+            if (item.type === 'ribbon') el.classList.add('ribbon-item');
+            el.textContent = item.char;
+            el.style.fontSize = item.size;
+            if (item.color) el.style.color = item.color;
+          }
+
+          // 隨機水平位置、飄落速度、延遲與左右搖曳幅度
+          const leftPos = Math.random() * 100;
+          const duration = 9 + Math.random() * 10; // 9~19 秒緩慢飄落
+          const delay = -(Math.random() * 15);     // 負延遲讓一載入畫面就有粒子在空中
+          const sway = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 35);
+          const opacity = 0.45 + Math.random() * 0.4;
+
+          el.style.left = `${leftPos}%`;
+          el.style.animationDuration = `${duration}s`;
+          el.style.animationDelay = `${delay}s`;
+          el.style.setProperty('--sway', `${sway}px`);
+          el.style.setProperty('--p-opacity', opacity.toFixed(2));
+
+          layer.appendChild(el);
+        }
+      }
+
+      // 初始載入時產生雙人模式粒子
+      renderParticles(document.body.getAttribute('data-theme') || 'dual');
+
+      // 自動監聽右上角視角切換，一換主題立刻切換對應粒子
+      const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.attributeName === 'data-theme') {
+            renderParticles(document.body.getAttribute('data-theme') || 'dual');
+          }
+        }
+      });
+      observer.observe(document.body, { attributes: true });
+    })();
   </script>
 </body>
 </html>
