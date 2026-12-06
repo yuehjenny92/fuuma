@@ -749,6 +749,85 @@
         padding-top: 72px;
       }
     }
+    /* ==================== 【底部秘密傳送門（密碼解鎖新分頁）】 ==================== */
+    .secret-portal {
+      margin: 45px auto 20px;
+      padding: 20px 24px;
+      max-width: 420px;
+      background: rgba(18, 14, 28, 0.85);
+      border: 1px dashed rgba(178, 138, 255, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 0 18px rgba(138, 180, 248, 0.12);
+      text-align: center;
+      position: relative;
+    }
+
+    .secret-portal-title {
+      font-size: 0.88rem;
+      color: #c8b6ff;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .secret-portal-form {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .secret-portal-input {
+      flex: 1;
+      max-width: 220px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(178, 138, 255, 0.4);
+      background: rgba(10, 8, 18, 0.9);
+      color: #f0e6ff;
+      font-size: 0.9rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .secret-portal-input:focus {
+      border-color: #8ab4f8;
+      box-shadow: 0 0 10px rgba(138, 180, 248, 0.35);
+    }
+
+    .secret-portal-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(178, 138, 255, 0.5);
+      background: linear-gradient(135deg, rgba(138, 180, 248, 0.25), rgba(178, 138, 255, 0.35));
+      color: #ffffff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .secret-portal-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(178, 138, 255, 0.45);
+    }
+
+    .secret-portal-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      min-height: 1.2em;
+      color: #ff8fa3;
+    }
+
+    @keyframes portalShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .portal-shake {
+      animation: portalShake 0.3s ease;
+    }
   </style>
 </head>
 <body>
@@ -1025,8 +1104,25 @@
     </div>
 
     <footer>
-      © 音無楓真 × 初霜尋寒 Original Character Archive. All Rights Reserved.
-    </footer>
+    <!-- ==================== 【底部秘密密碼傳送門】 ==================== -->
+    <div class="secret-portal" id="secretPortalBox">
+      <div class="secret-portal-title">† SECRET ARCHIVE // 暗號驗證 †</div>
+      <div class="secret-portal-form">
+        <input
+          type="password"
+          id="secretPortalInput"
+          class="secret-portal-input"
+          placeholder="輸入通關暗號..."
+          onkeydown="if(event.key === 'Enter') checkSecretPortal()"
+        />
+        <button type="button" class="secret-portal-btn" onclick="checkSecretPortal()">開啟</button>
+      </div>
+      <div class="secret-portal-msg" id="secretPortalMsg"></div>
+    </div>
+
+    <!-- 你原本 footer 裡的文字（例如角色版權或製作資訊）保留在這裡 -->
+    <p>© 音無楓真 × 初霜尋寒</p>
+  </footer>
   </div>
 
   <!-- 點擊圖片時跳出的全螢幕放大燈箱 -->
@@ -1245,6 +1341,35 @@
         });
       }
     })();
+    /* ==================== 【底部秘密密碼傳送門邏輯】 ==================== */
+    function checkSecretPortal() {
+      const CORRECT_PASS = "nyanchu<3"; // ★ 這裡改成你設定的密碼（區分大小寫）
+      const TARGET_URL = "https://diamond-banjo-5a3.notion.site/1b5f3e625004807a9476e93f0a104c9b?source=copy_link"; // ★ 這裡改成你要新開分頁前往的網站網址
+
+      const inputEl = document.getElementById("secretPortalInput");
+      const msgEl = document.getElementById("secretPortalMsg");
+      const boxEl = document.getElementById("secretPortalBox");
+      const userVal = inputEl.value.trim();
+
+      if (userVal === CORRECT_PASS) {
+        msgEl.style.color = "#8ab4f8";
+        msgEl.textContent = "✦ 驗證通過，正在開啟新分頁...";
+        inputEl.value = "";
+
+        // 在全新分頁開啟指定網站
+        window.open(TARGET_URL, "_blank", "noopener,noreferrer");
+
+        setTimeout(() => {
+          msgEl.textContent = "";
+        }, 2500);
+      } else {
+        msgEl.style.color = "#ff8fa3";
+        msgEl.textContent = "✖ 暗號錯誤，拒絕存取";
+        boxEl.classList.remove("portal-shake");
+        void boxEl.offsetWidth; // 重新觸發震動動畫
+        boxEl.classList.add("portal-shake");
+      }
+    }
   </script>
 </body>
 </html>
