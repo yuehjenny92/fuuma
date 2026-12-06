@@ -217,6 +217,33 @@
       border: none !important;
       box-shadow: none !important;
     }
+    /* ==================== 【🩵 楓真視角補充 3：解鎖裏設定那兩個框加深一點點水藍色】 ==================== */
+    body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]),
+    body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn),
+    body[data-theme="fuma"] [class*="hidden-lore"],
+    body[data-theme="fuma"] [class*="ura"] {
+      background: linear-gradient(135deg, #bae6fd 0%, #93c5fd 100%) !important;
+      border: 1.5px solid #38bdf8 !important;
+      color: #0f294a !important;
+      box-shadow:
+        0 6px 20px rgba(56, 189, 248, 0.35),
+        inset 0 0 14px rgba(255, 255, 255, 0.65) !important;
+    }
+
+    /* 確保裏設定框裡面的標題與內文在稍深的水藍底上依然清晰好讀 */
+    body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]) h3,
+    body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]) h4,
+    body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn) h3,
+    body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn) h4 {
+      color: #1e3a8a !important;
+    }
+
+    body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]) p,
+    body[data-theme="fuma"] [class*="secret"]:not(.secret-portal):not([class*="secret-portal"]) span,
+    body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn) p,
+    body[data-theme="fuma"] [id*="secret"]:not(#secretPortalBox):not(#secretPortalInput):not(#secretPortalMsg):not(#secretBtn) span {
+      color: #0f294a !important;
+    }
 
     /* 切換到「尋寒視角」時套用的暗紫主題 */
     body[data-theme="shunkan"] {
