@@ -1627,6 +1627,171 @@
         font-size: 0.74rem;
       }
     }
+    /* ==================== 【畫廊燈箱升級：作品標題、繪師署名與左右切換】 ==================== */
+    .lightbox {
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 92vw;
+      max-height: 80vh;
+    }
+
+    .lightbox-stage img {
+      max-width: 86vw;
+      max-height: 78vh;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(20, 16, 32, 0.9);
+      border: 1px solid var(--border-color);
+      color: #f3f0f8;
+      font-size: 0.86rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-meta:empty {
+      display: none;
+    }
+
+    .lightbox-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--primary);
+      background: rgba(18, 14, 28, 0.85);
+      color: var(--primary);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 1002;
+    }
+
+    .lightbox-arrow:hover {
+      background: var(--primary);
+      color: #0b0910;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .lightbox-arrow.prev { left: 20px; }
+    .lightbox-arrow.next { right: 20px; }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(18, 14, 28, 0.85);
+      color: #f3f0f8;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 1002;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(244, 114, 182, 0.35);
+      border-color: #f472b6;
+    }
+
+    /* ==================== 【右下角：回到頂端蕾絲愛心浮動鈕】 ==================== */
+    .back-to-top {
+      position: fixed;
+      right: 36px;
+      bottom: 148px; /* 剛好浮在右側尋寒 Q 版小人頭頂正上方 */
+      z-index: 155;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--primary);
+      background: rgba(18, 14, 28, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.65),
+        0 0 0 3px rgba(18, 14, 28, 0.75),
+        0 0 0 4.5px var(--border-color);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.9);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow:
+        0 6px 20px var(--accent-glow),
+        0 0 0 3px rgba(18, 14, 28, 0.75),
+        0 0 0 4.5px var(--primary);
+    }
+
+    .back-to-top:active {
+      transform: scale(0.92);
+    }
+
+    /* 🩵 楓真視角（水藍 × 純白蕾絲愛心） */
+    body[data-theme="fuma"] .back-to-top {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border: 1.5px dashed #38bdf8 !important;
+      color: #0284c7 !important;
+      box-shadow:
+        0 4px 16px rgba(125, 211, 252, 0.45),
+        0 0 0 3px rgba(255, 255, 255, 0.9),
+        0 0 0 4.5px #7dd3fc !important;
+    }
+
+    /* 💜 尋寒視角（深灰紫 × 煙燻粉蕾絲愛心） */
+    body[data-theme="jinn"] .back-to-top {
+      background: rgba(34, 24, 46, 0.94) !important;
+      border: 1.5px dashed #d982b5 !important;
+      color: #f3c6e0 !important;
+      box-shadow:
+        0 4px 16px rgba(10, 6, 16, 0.7),
+        0 0 0 3px rgba(34, 24, 46, 0.85),
+        0 0 0 4.5px rgba(217, 130, 181, 0.55) !important;
+    }
+
+    @media (max-width: 768px) {
+      .back-to-top {
+        right: 16px;
+        bottom: 92px;
+        width: 38px;
+        height: 38px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1979,10 +2144,23 @@
     </footer>
   </div>
 
-  <!-- 點擊圖片時跳出的全螢幕放大燈箱 -->
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" src="" alt="放大預覽">
+  <!-- 點擊圖片時跳出的全螢幕放大燈箱（含標題、繪師與左右切換） -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event, true)" title="關閉預覽">✕</button>
+    <button type="button" class="lightbox-arrow prev" id="lbPrevBtn" onclick="stepLightbox(-1, event)" title="上一張">❮</button>
+
+    <div class="lightbox-stage" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="放大預覽">
+    </div>
+    <div class="lightbox-meta" id="lightboxMeta"></div>
+
+    <button type="button" class="lightbox-arrow next" id="lbNextBtn" onclick="stepLightbox(1, event)" title="下一張">❯</button>
   </div>
+
+  <!-- 右下角：回到頂端愛心按鈕 -->
+  <button type="button" class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="回到頂端">
+    ▲
+  </button>
 
   <!-- ==================== 【左右跟隨畫面的去背 Q 版小人】 ==================== -->
   <div class="chibi-mascot chibi-left" onclick="jumpChibi(this, 'fuuma')" title="點我聽楓真說話！">
@@ -2642,6 +2820,103 @@
     }
 
     document.addEventListener("DOMContentLoaded", applyParticleState);
+    /* ==================== 【畫廊燈箱升級：自動抓取圖片／標題／繪師 ＋ 左右切換 ＋ 回到頂端】 ==================== */
+    let gallerySlides = [];
+    let currentSlideIdx = -1;
+
+    function initGalleryLightbox() {
+      const items = document.querySelectorAll('#galleryTrack .gallery-item');
+      gallerySlides = [];
+
+      items.forEach((item) => {
+        const img = item.querySelector('.gallery-thumb img');
+        const spans = item.querySelectorAll('.gallery-caption span');
+        const title = spans[0] ? spans[0].textContent.trim() : '';
+        const artist = spans[1] ? spans[1].textContent.trim() : '';
+
+        item.removeAttribute('onclick');
+
+        if (img && img.getAttribute('src')) {
+          const slideIndex = gallerySlides.length;
+          gallerySlides.push({
+            src: img.getAttribute('src'),
+            title,
+            artist
+          });
+
+          item.addEventListener('click', () => {
+            openGallerySlide(slideIndex);
+          });
+        }
+      });
+    }
+
+    function openGallerySlide(index) {
+      if (!gallerySlides.length) return;
+      currentSlideIdx = (index + gallerySlides.length) % gallerySlides.length;
+      const slide = gallerySlides[currentSlideIdx];
+
+      document.getElementById('lightboxImg').src = slide.src;
+      const metaEl = document.getElementById('lightboxMeta');
+      const label = [slide.title, slide.artist].filter(Boolean).join(' ｜ ');
+      metaEl.textContent = label ? `${label}（${currentSlideIdx + 1} / ${gallerySlides.length}）` : '';
+
+      document.getElementById('lbPrevBtn').style.display = gallerySlides.length > 1 ? 'flex' : 'none';
+      document.getElementById('lbNextBtn').style.display = gallerySlides.length > 1 ? 'flex' : 'none';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function stepLightbox(dir, e) {
+      if (e) e.stopPropagation();
+      if (currentSlideIdx === -1) return;
+      openGallerySlide(currentSlideIdx + dir);
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      currentSlideIdx = -1;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxMeta').textContent = '';
+      document.getElementById('lbPrevBtn').style.display = 'none';
+      document.getElementById('lbNextBtn').style.display = 'none';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (!lb || !lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lb.classList.remove('open');
+      if (e.key === 'ArrowLeft' && currentSlideIdx !== -1) stepLightbox(-1);
+      if (e.key === 'ArrowRight' && currentSlideIdx !== -1) stepLightbox(1);
+    });
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backToTopBtn');
+      if (!btn) return;
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', initGalleryLightbox);
+    /* ==================== 【右下角：回到頂端蕾絲愛心鈕滾動偵測】 ==================== */
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backToTopBtn');
+      if (!btn) return;
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
   </script>
 </body>
 </html>
