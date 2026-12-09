@@ -1076,11 +1076,11 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* 右下角：回到頂端蕾絲愛心浮動鈕 */
+    /* 右下角：回到頂端蕾絲愛心浮動鈕（放在尋寒左側，避開頭頂對話氣泡） */
     .back-to-top {
       position: fixed;
-      right: 36px;
-      bottom: 148px;
+      right: 145px;
+      bottom: 26px;
       z-index: 155;
       width: 44px;
       height: 44px;
@@ -1106,11 +1106,6 @@
     .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
     .back-to-top:hover { transform: translateY(-4px) scale(1.08); box-shadow: 0 6px 20px var(--accent-glow), 0 0 0 3px var(--bg-page), 0 0 0 4.5px var(--primary); }
     .back-to-top:active { transform: scale(0.92); }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
 
     /* =====================================================================
        11. 手機版自適應佈局
@@ -1156,7 +1151,7 @@
       .chibi-right { right: 8px; }
       .chibi-bubble { max-width: 150px; font-size: 0.72rem; }
 
-      .back-to-top { right: 16px; bottom: 92px; width: 38px; height: 38px; }
+      .back-to-top { right: 88px; bottom: 16px; width: 38px; height: 38px; }
     }
   </style>
 </head>
@@ -1254,7 +1249,7 @@
       <!-- 音無楓真 -->
       <article class="char-card fuuma">
         <div class="portrait-box" onclick="openLightbox(this)" title="點擊放大檢視全圖">
-          <img id="img-fuuma" src="images/fuuma_crepe_half_cp.png" alt="音無楓真立繪" style="object-fit: cover; object-position: 50% 0%; transform: scale(1);">
+          <img id="img-fuuma" src="images/fuuma_crepe_half_cp.png" alt="Illust. @gam_cms" style="object-fit: cover; object-position: 50% 0%; transform: scale(1);">
           <span class="color-badge">代表色：水藍 #99bff2</span>
         </div>
 
@@ -1309,8 +1304,8 @@
 
       <!-- 初霜尋寒 -->
       <article class="char-card jinn">
-        <div class="portrait-box" onclick="openLightbox(this.querySelector('img').src)" title="點擊放大檢視全圖">
-          <img id="img-jinn" src="images/jinn_crepe_half_cp.png" alt="初霜尋寒立繪" style="object-fit: cover; object-position: 50% 5%; transform: scale(1.00);">
+        <div class="portrait-box" onclick="openLightbox(this)" title="點擊放大檢視全圖">
+          <img id="img-jinn" src="images/jinn_crepe_half_cp.png" alt="Illust. @gam_cms" style="object-fit: cover; object-position: 50% 5%; transform: scale(1.00);">
           <span class="color-badge">代表色：紫 #b791e0</span>
         </div>
 
@@ -1634,17 +1629,17 @@
     }
 
     function openLightbox(target) {
-   const imgEl = typeof target === 'string' ? null : target.querySelector('img');
-   const src = typeof target === 'string' ? target : (imgEl ? imgEl.getAttribute('src') : '');
-   if (!src) return;
+      const imgEl = typeof target === 'string' ? null : target.querySelector('img');
+      const src = typeof target === 'string' ? target : (imgEl ? imgEl.getAttribute('src') : '');
+      if (!src) return;
 
-   currentSlideIdx = -1;
-   document.getElementById('lightboxImg').src = src;
-   document.getElementById('lightboxMeta').textContent = imgEl ? (imgEl.alt || '') : '';
-   document.getElementById('lbPrevBtn').style.display = 'none';
-   document.getElementById('lbNextBtn').style.display = 'none';
-   document.getElementById('lightbox').classList.add('open');
- }
+      currentSlideIdx = -1;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxMeta').textContent = imgEl ? (imgEl.dataset.artist || imgEl.alt || '') : '';
+      document.getElementById('lbPrevBtn').style.display = 'none';
+      document.getElementById('lbNextBtn').style.display = 'none';
+      document.getElementById('lightbox').classList.add('open');
+    }
 
     function closeLightbox(e, force) {
       if (force || e.target.id === 'lightbox') {
