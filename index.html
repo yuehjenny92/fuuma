@@ -1514,10 +1514,12 @@
         }
       },
 
-      // 4. 左右 Q 版小人點擊台詞
+      // 4. 左右 Q 版小人點擊台詞與語音
       chibiLines: {
         fuuma: {
           color: "#99bff2",
+          voices: [encodeURI("q版音效.m4a")],
+          volume: 0.85,
           quotes: [
             "寒寒～可以抱抱我嗎？♡",
             "今天的 ライブ 也有好好看著我嗎？",
@@ -1528,6 +1530,8 @@
         },
         jinn: {
           color: "#b791e0",
+          voices: [encodeURI("q版音效.m4a")],
+          volume: 0.85,
           quotes: [
             "……別跑太急，小心跌倒。",
             "辛苦了，飲料幫你買好了。",
@@ -1726,11 +1730,33 @@
     }
 
     /* =====================================================================
-       模組 4：Q 版小人彈跳與隨機台詞
+       模組 4：Q 版小人彈跳、隨機台詞與語音播放（支援 .m4a）
        ===================================================================== */
+    let activeChibiAudio = null;
+
+    function playChibiVoice(data) {
+      if (!data.voices || !data.voices.length) return;
+
+      if (activeChibiAudio) {
+        activeChibiAudio.pause();
+        activeChibiAudio.currentTime = 0;
+      }
+
+      const src = data.voices[Math.floor(Math.random() * data.voices.length)];
+      const audio = new Audio(src);
+      audio.volume = typeof data.volume === 'number' ? data.volume : 0.85;
+      activeChibiAudio = audio;
+
+      audio.play().catch((err) => {
+        console.warn('音效播放失敗，請檢查檔案位置與大小寫：', src, err);
+      });
+    }
+
     function jumpChibi(el, charKey) {
       const data = ARCHIVE_CONFIG.chibiLines[charKey];
       if (!data) return;
+
+      playChibiVoice(data);
 
       el.classList.remove('jumping');
       void el.offsetWidth;
