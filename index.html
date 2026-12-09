@@ -861,9 +861,22 @@
 
     .lightbox.open { display: flex; }
 
+    .lightbox-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 90vw;
+      max-height: 80vh;
+    }
+
+    .lightbox img,
     .lightbox-stage img {
+      display: block;
+      width: auto;
+      height: auto;
       max-width: 86vw;
       max-height: 78vh;
+      object-fit: contain;
       border-radius: 14px;
       border: 1.5px solid var(--border-color);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
@@ -1240,7 +1253,7 @@
     <section class="char-grid">
       <!-- 音無楓真 -->
       <article class="char-card fuuma">
-        <div class="portrait-box" onclick="openLightbox(this.querySelector('img').src)" title="點擊放大檢視全圖">
+        <div class="portrait-box" onclick="openLightbox(this)" title="點擊放大檢視全圖">
           <img id="img-fuuma" src="images/fuuma_crepe_half_cp.png" alt="音無楓真立繪" style="object-fit: cover; object-position: 50% 0%; transform: scale(1);">
           <span class="color-badge">代表色：水藍 #99bff2</span>
         </div>
@@ -1616,15 +1629,18 @@
       if (currentSlideIdx !== -1) openGallerySlide(currentSlideIdx + dir);
     }
 
-    function openLightbox(src) {
-      if (!src) return;
-      currentSlideIdx = -1;
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxMeta').textContent = '';
-      document.getElementById('lbPrevBtn').style.display = 'none';
-      document.getElementById('lbNextBtn').style.display = 'none';
-      document.getElementById('lightbox').classList.add('open');
-    }
+    function openLightbox(target) {
+   const imgEl = typeof target === 'string' ? null : target.querySelector('img');
+   const src = typeof target === 'string' ? target : (imgEl ? imgEl.getAttribute('src') : '');
+   if (!src) return;
+
+   currentSlideIdx = -1;
+   document.getElementById('lightboxImg').src = src;
+   document.getElementById('lightboxMeta').textContent = imgEl ? (imgEl.alt || '') : '';
+   document.getElementById('lbPrevBtn').style.display = 'none';
+   document.getElementById('lbNextBtn').style.display = 'none';
+   document.getElementById('lightbox').classList.add('open');
+ }
 
     function closeLightbox(e, force) {
       if (force || e.target.id === 'lightbox') {
