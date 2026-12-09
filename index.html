@@ -893,6 +893,19 @@
     }
 
     .lightbox-meta:empty { display: none; }
+    .lightbox-meta a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px dashed var(--primary);
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-meta a:hover {
+      color: #ffffff;
+      border-bottom-style: solid;
+      text-shadow: 0 0 8px var(--primary);
+    }
 
     .lightbox-arrow, .lightbox-close {
       position: fixed;
@@ -1541,6 +1554,14 @@
       secretPortal: {
         pass: "nyanchu<3",
         url: "https://diamond-banjo-5a3.notion.site/1b5f3e625004807a9476e93f0a104c9b?source=copy_link"
+      },
+
+      // 6. 繪師社群連結對照表（有沒有加 @ 都可以，只要文字包含左邊的名稱就會自動變成超連結）
+      artistLinks: {
+        "@gam_cms": "https://x.com/gam_cms",
+        "@nyoninyanya": "https://x.com/nyoninyanya",
+        "松果柏伯": "https://www.facebook.com/song.guo.bai.bo",
+        "Apple King": "https://www.facebook.com/apple.king.898819"
       }
     };
 
@@ -1574,7 +1595,7 @@
     }
 
     /* =====================================================================
-       模組 2：畫廊渲染與全螢幕燈箱（支援標題／繪師／左右切換／鍵盤操作）
+       模組 2：畫廊渲染與全螢幕燈箱（支援標題／繪師超連結／左右切換／鍵盤操作）
        ===================================================================== */
     let activeSlides = [];
     let currentSlideIdx = -1;
@@ -1608,6 +1629,37 @@
       if (track) track.scrollBy({ left: direction * 512, behavior: 'smooth' });
     }
 
+    function renderLightboxMeta(rawText) {
+      const metaEl = document.getElementById('lightboxMeta');
+      if (!metaEl) return;
+      if (!rawText) {
+        metaEl.innerHTML = '';
+        return;
+      }
+
+      const links = ARCHIVE_CONFIG.artistLinks || {};
+      // 依名稱長度由長到短排序，避免短字串誤切長名稱
+      const names = Object.keys(links)
+        .filter(name => name && links[name])
+        .sort((a, b) => b.length - a.length);
+
+      let formatted = rawText
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      if (names.length) {
+        const escapedNames = names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const pattern = new RegExp(`(${escapedNames.join('|')})`, 'g');
+        formatted = formatted.replace(pattern, (matched) => {
+          const url = links[matched];
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="前往 ${matched} 的社群頁面">${matched} ↗</a>`;
+        });
+      }
+
+      metaEl.innerHTML = formatted;
+    }
+
     function openGallerySlide(index) {
       if (!activeSlides.length) return;
       currentSlideIdx = (index + activeSlides.length) % activeSlides.length;
@@ -1615,7 +1667,7 @@
 
       document.getElementById('lightboxImg').src = slide.src;
       const label = [slide.title, slide.artist].filter(Boolean).join(' ｜ ');
-      document.getElementById('lightboxMeta').textContent = label ? `${label}（${currentSlideIdx + 1} / ${activeSlides.length}）` : '';
+      renderLightboxMeta(label ? `${label}（${currentSlideIdx + 1} / ${activeSlides.length}）` : '');
 
       const showArrows = activeSlides.length > 1 ? 'flex' : 'none';
       document.getElementById('lbPrevBtn').style.display = showArrows;
@@ -1635,7 +1687,7 @@
 
       currentSlideIdx = -1;
       document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxMeta').textContent = imgEl ? (imgEl.dataset.artist || imgEl.alt || '') : '';
+      renderLightboxMeta(imgEl ? (imgEl.dataset.artist || imgEl.alt || '') : '');
       document.getElementById('lbPrevBtn').style.display = 'none';
       document.getElementById('lbNextBtn').style.display = 'none';
       document.getElementById('lightbox').classList.add('open');
