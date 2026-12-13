@@ -95,7 +95,7 @@
     }
 
     /* 💜 尋寒視角：深紫 × 煙燻粉 × 深灰紫地雷系主題 */
-    body[data-theme="jinn"] {
+    body[data-theme="jin"] {
       --bg-page: #14101c;
       --bg-gradient: radial-gradient(circle at 80% 15%, #261836 0%, #171122 52%, #0e0b14 100%);
       --bg-card: rgba(34, 24, 46, 0.88);
@@ -192,7 +192,7 @@
       filter: drop-shadow(0 2px 8px rgba(125, 211, 252, 0.85));
     }
 
-    body[data-theme="jinn"] .bg-particle.ribbon-item {
+    body[data-theme="jin"] .bg-particle.ribbon-item {
       filter: hue-rotate(-18deg) saturate(0.75) brightness(0.85) drop-shadow(0 0 8px rgba(217, 130, 181, 0.6));
     }
 
@@ -489,7 +489,7 @@
 
     .char-card:hover { transform: translateY(-4px); }
     .char-card.fuuma { border-top: 3px solid #99bff2; }
-    .char-card.jinn { border-top: 3px solid #b791e0; }
+    .char-card.jin { border-top: 3px solid #b791e0; }
 
     .portrait-box {
       width: 100%;
@@ -523,7 +523,7 @@
     }
 
     .fuuma .color-badge { background: #99bff2; }
-    .jinn .color-badge { background: #b791e0; }
+    .jin .color-badge { background: #b791e0; }
 
     .char-header {
       display: flex;
@@ -537,8 +537,8 @@
     .char-name { font-size: 1.45rem; font-weight: 700; }
     .fuuma .char-name { color: #3b82f6; }
     body:not([data-theme="fuma"]) .fuuma .char-name { color: #99bff2; }
-    .jinn .char-name { color: #9333ea; }
-    body:not([data-theme="fuma"]) .jinn .char-name { color: #b791e0; }
+    .jin .char-name { color: #9333ea; }
+    body:not([data-theme="fuma"]) .jin .char-name { color: #b791e0; }
 
     .char-en { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.08em; }
 
@@ -658,7 +658,7 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
-    .oshi-cheer-btn.jinn-btn { border-color: #d982b5; color: var(--secondary); }
+    .oshi-cheer-btn.jin-btn { border-color: #d982b5; color: var(--secondary); }
     .oshi-cheer-btn:hover { transform: translateY(-2px); }
     .oshi-cheer-btn:active { transform: scale(0.93); }
 
@@ -1183,7 +1183,7 @@
   <div class="floating-pill theme-switcher">
     <button class="theme-btn active" onclick="setTheme('dual', this)">✦ 雙人</button>
     <button class="theme-btn" onclick="setTheme('fuma', this)">🩵 楓真視角</button>
-    <button class="theme-btn" onclick="setTheme('jinn', this)">💜 尋寒視角</button>
+    <button class="theme-btn" onclick="setTheme('jin', this)">💜 尋寒視角</button>
     <button class="theme-btn" id="secretBtn" onclick="toggleSecret()">🔒 解鎖裏設定</button>
     <button class="theme-btn" id="adminCropBtn" style="display: none;" onclick="toggleCropPanel()" title="站長專用：調整立繪範圍與大小">✂️ 調圖</button>
   </div>
@@ -1212,7 +1212,7 @@
 
     <div class="crop-tabs">
       <button class="crop-tab active" id="tabFuuma" onclick="selectTarget('fuuma')">🩵 調整楓真</button>
-      <button class="crop-tab" id="tabJinn" onclick="selectTarget('jinn')">💜 調整尋寒</button>
+      <button class="crop-tab" id="tabJin" onclick="selectTarget('jin')">💜 調整尋寒</button>
     </div>
 
     <div class="crop-row">
@@ -1316,15 +1316,15 @@
       </article>
 
       <!-- 初霜尋寒 -->
-      <article class="char-card jinn">
+      <article class="char-card jin">
         <div class="portrait-box" onclick="openLightbox(this)" title="點擊放大檢視全圖">
-          <img id="img-jinn" src="images/jinn_crepe_half_cp.png" alt="Illust. @gam_cms" style="object-fit: cover; object-position: 50% 5%; transform: scale(1.00);">
+          <img id="img-jin" src="images/jin_crepe_half_cp.png" alt="Illust. @gam_cms" style="object-fit: cover; object-position: 50% 5%; transform: scale(1.00);">
           <span class="color-badge">代表色：紫 #b791e0</span>
         </div>
 
         <div class="char-header">
           <h2 class="char-name">初霜 尋寒</h2>
-          <span class="char-en">UISHIMO JINNKANN</span>
+          <span class="char-en">UISHIMO JINKANN</span>
         </div>
 
         <div class="tag-list">
@@ -1360,13 +1360,13 @@
         </div>
 
         <div class="oshi-cheer-box">
-          <div class="oshi-quote-bubble" id="bubble-jinn">
+          <div class="oshi-quote-bubble" id="bubble-jin">
             <div class="oshi-mode-tag private">❄️ 表面冷靜疏離</div>
             <div class="oshi-quote-text">……別靠太近，我只是剛好順路而已。</div>
           </div>
-          <button type="button" class="oshi-cheer-btn jinn-btn" id="btn-jinn" onclick="triggerOshiCheer('jinn', event)">
+          <button type="button" class="oshi-cheer-btn jin-btn" id="btn-jin" onclick="triggerOshiCheer('jin', event)">
             <span>💜 順毛尋寒 ♥</span>
-            <span class="oshi-count-badge" id="count-jinn">0</span>
+            <span class="oshi-count-badge" id="count-jin">0</span>
           </button>
         </div>
       </article>
@@ -1464,8 +1464,8 @@
     <img src="images/fuuma_fb_q_web.PNG" alt="楓真Q版小人">
   </div>
 
-  <div class="chibi-mascot chibi-right" onclick="jumpChibi(this, 'jinn')" title="點我聽尋寒說話！">
-    <img src="images/jinn_fb_q_web.PNG" alt="尋寒Q版小人">
+  <div class="chibi-mascot chibi-right" onclick="jumpChibi(this, 'jin')" title="點我聽尋寒說話！">
+    <img src="images/jin_fb_q_web.PNG" alt="尋寒Q版小人">
   </div>
 
   <!-- =====================================================================
@@ -1479,8 +1479,7 @@
       // 1. 迷你音樂盒歌單（id 為 YouTube 網址 v= 後面的 11 碼代碼）
       bgmList: [
         { title: "＃らぶしっく - 危LOVE", id: "elkd250VXF0" },
-        { title: "ゆるして猫!! - iyan D1KE × 429", id: "7iOOusxbyOs" },
-        { title: "取名範例", id: "jfKfPfyJRdk" }
+        { title: "ゆるして猫!! - iyan D1KE × 429", id: "7iOOusxbyOs" }
       ],
 
       // 2. 畫廊與委託展示清單（enabled: false 的佔位項目會自動隱藏，放好圖改 true 即可顯示）
@@ -1509,8 +1508,8 @@
             { mode: "private", label: "🐾 台下撒嬌模式", text: "「妳今天有乖乖看我表演嗎？不准看別的成員，只能推我！」" }
           ]
         },
-        jinn: {
-          storageKey: "jinn_cheer_count",
+        jin: {
+          storageKey: "jin_cheer_count",
           quotes: [
             { mode: "idol", label: "❄️ 表面冷靜疏離", text: "「……別想太多，我只是剛好順路買了兩杯而已。」" },
             { mode: "idol", label: "❄️ 表面冷靜疏離", text: "「舞台上的樣子很耀眼？……你平常就那樣不是嗎。」" },
@@ -1536,7 +1535,7 @@
             "嘿嘿，被妳發現我在偷看妳了♡"
           ]
         },
-        jinn: {
+        jin: {
           color: "#b791e0",
           voices: [encodeURI("q版音效.m4a")],
           volume: 0.85,
@@ -1638,7 +1637,6 @@
       }
 
       const links = ARCHIVE_CONFIG.artistLinks || {};
-      // 依名稱長度由長到短排序，避免短字串誤切長名稱
       const names = Object.keys(links)
         .filter(name => name && links[name])
         .sort((a, b) => b.length - a.length);
@@ -1713,7 +1711,7 @@
     const oshiTimers = {};
 
     function initOshiCounters() {
-      ['fuuma', 'jinn'].forEach(charKey => {
+      ['fuuma', 'jin'].forEach(charKey => {
         const cfg = ARCHIVE_CONFIG.oshiQuotes[charKey];
         const saved = parseInt(localStorage.getItem(cfg.storageKey) || '0', 10);
         const countEl = document.getElementById(`count-${charKey}`);
@@ -1732,7 +1730,7 @@
 
       // 噴發粒子
       const theme = document.body.getAttribute('data-theme') || 'dual';
-      const burstIcons = charKey === 'jinn'
+      const burstIcons = charKey === 'jin'
         ? ['💜', '🎀', '🖤', '✦', '🩷']
         : theme === 'fuma'
           ? ['🩵', '🤍', '✦', '✧', '🪽']
@@ -2010,7 +2008,7 @@
           { type: 'orb', size: '9px' },
           { type: 'orb', size: '13px' }
         ],
-        jinn: [
+        jin: [
           { char: '🎀', type: 'ribbon', size: '17px' },
           { char: '🎀', type: 'ribbon', size: '13px' },
           { char: '✦', type: 'ribbon', color: '#d982b5', size: '14px' },
@@ -2062,7 +2060,7 @@
     let currentTarget = 'fuuma';
     const cropState = {
       fuuma: { fit: 'cover', zoom: 100, x: 50, y: 0 },
-      jinn: { fit: 'cover', zoom: 100, x: 50, y: 5 }
+      jin: { fit: 'cover', zoom: 100, x: 50, y: 5 }
     };
 
     function toggleCropPanel() { document.getElementById('cropPanel').classList.toggle('open'); }
@@ -2070,7 +2068,7 @@
     function selectTarget(target) {
       currentTarget = target;
       document.getElementById('tabFuuma').classList.toggle('active', target === 'fuuma');
-      document.getElementById('tabJinn').classList.toggle('active', target === 'jinn');
+      document.getElementById('tabJin').classList.toggle('active', target === 'jin');
       const s = cropState[target];
       document.getElementById('fitSelect').value = s.fit;
       document.getElementById('zoomRange').value = s.zoom;
@@ -2110,7 +2108,7 @@
 
     function copyCropCode() {
       navigator.clipboard.writeText(document.getElementById('cropOutput').textContent).then(() => {
-        alert('已複製！請搜尋 img-fuuma 或 img-jinn，貼上取代原本的 style="..." 即可永久保存。');
+        alert('已複製！請搜尋 img-fuuma 或 img-jin，貼上取代原本的 style="..." 即可永久保存。');
       });
     }
 
